@@ -71,7 +71,7 @@ export function Navbar() {
           : "bg-[#F8F7F2] border-b border-transparent"
       }`}
     >
-      <div className="mx-auto flex h-[74px] max-w-[1080px] items-center justify-between px-5 sm:px-8">
+      <div className="w-full flex h-[74px] items-center justify-between px-4 sm:px-6 lg:px-10 xl:px-12">
         <Link
           href="/"
           aria-label="Hidayah Pro home"
@@ -158,7 +158,7 @@ export function Navbar() {
           >
             <nav
               aria-label="Mobile navigation"
-              className="mx-auto flex max-w-[1080px] flex-col gap-1 px-5 py-4"
+              className="w-full flex flex-col gap-1 px-4 py-4 sm:px-6"
             >
               {NAV_ITEMS.map((item) => {
                 const isActive = isHome && activeId === item.id;

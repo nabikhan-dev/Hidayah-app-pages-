@@ -189,22 +189,22 @@ export function HomeClient() {
       <main id="main-content">
         {/* 1. HERO SECTION */}
         <section className="relative pt-8 pb-10 sm:pt-12 sm:pb-14">
-          <div className="mx-auto max-w-[1080px] px-5 sm:px-8">
+          <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12">
             <div className="relative">
               {/* Headline sits above left side of the green card */}
-              <div className="lg:max-w-[60%]">
+              <div className="lg:max-w-[64%]">
                 <h1 className="text-[#0B4B37] tracking-tight">
                   <RevealText
                     immediate
                     delay={0.05}
-                    className="text-[38px] font-extrabold uppercase leading-[1.04] sm:text-[48px] lg:text-[52px]"
+                    className="text-[38px] font-extrabold uppercase leading-[1.04] sm:text-[48px] lg:text-[54px] xl:text-[62px]"
                   >
                     YOUR DAILY
                   </RevealText>
                   <RevealText
                     immediate
                     delay={0.14}
-                    className="font-serif text-[40px] font-normal italic uppercase leading-[1.06] text-[#0B4B37] sm:text-[50px] lg:text-[54px]"
+                    className="font-serif text-[40px] font-normal italic uppercase leading-[1.06] text-[#0B4B37] sm:text-[50px] lg:text-[56px] xl:text-[64px]"
                   >
                     PATH TO HIDAYAH PRO
                   </RevealText>
@@ -220,9 +220,9 @@ export function HomeClient() {
                   delay: 0.18,
                   ease: STANDARD_EASE,
                 }}
-                className="emerald-surface mt-5 w-full rounded-[22px] p-7 text-white sm:p-9 lg:px-10 lg:py-10"
+                className="emerald-surface mt-5 w-full rounded-[22px] p-7 text-white sm:p-9 lg:px-12 lg:py-12 xl:px-14"
               >
-                <div className="lg:max-w-[56%]">
+                <div className="lg:max-w-[58%] xl:max-w-[56%]">
                   <motion.p
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -334,7 +334,7 @@ export function HomeClient() {
                 float
                 floatDuration={5.6}
                 floatDistance={7}
-                className="relative z-10 mx-auto mt-8 w-[260px] sm:w-[290px] lg:absolute lg:right-6 lg:top-0 lg:mt-0 lg:w-[290px] xl:w-[310px]"
+                className="relative z-10 mx-auto mt-8 w-[260px] sm:w-[290px] lg:absolute lg:right-8 xl:right-14 lg:top-0 lg:mt-0 lg:w-[300px] xl:w-[350px] 2xl:w-[380px]"
               >
                 <Image
                   src={withBasePath("/images/phone-hero-home.png")}
@@ -351,7 +351,7 @@ export function HomeClient() {
 
         {/* 2. STATS STRIP */}
         <section aria-label="App highlights" className="pt-2 pb-4 sm:pt-4">
-          <div className="mx-auto max-w-[1080px] px-5 sm:px-8">
+          <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12">
             <StaggerContainer
               staggerChildren={0.09}
               className="grid grid-cols-2 gap-8 py-8 sm:py-10 lg:grid-cols-4"
@@ -376,9 +376,9 @@ export function HomeClient() {
 
         {/* 3. CORE FEATURES SECTION */}
         <section id="features" className="py-12 sm:py-16">
-          <div className="mx-auto max-w-[1080px] px-5 sm:px-8">
+          <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12">
             <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-              <FadeInUp className="lg:col-span-6 lg:pb-6">
+              <FadeInUp className="lg:col-span-7 lg:pb-6">
                 <h2 className="uppercase tracking-tight text-[#0B4B37]">
                   <RevealText
                     delay={0.04}
@@ -399,7 +399,7 @@ export function HomeClient() {
                     SIMPLE APP
                   </span>
                 </h2>
-                <p className="mt-4 max-w-[385px] text-[13.5px] leading-[1.6] text-[#5F6A64]">
+                <p className="mt-4 max-w-[480px] text-[13.5px] leading-[1.6] text-[#5F6A64]">
                   No more switching between a prayer-time app, a compass, a
                   counter and a Dua book. Hidayah Pro keeps your whole day of
                   worship in one place.
@@ -412,7 +412,7 @@ export function HomeClient() {
                   float
                   floatDuration={6.4}
                   floatDistance={6}
-                  className="relative z-0 w-[220px] sm:w-[245px] lg:-mb-24 lg:w-[250px]"
+                  className="relative z-0 w-[220px] sm:w-[245px] lg:-mb-28 lg:w-[265px] xl:w-[295px]"
                 >
                   <Image
                     src={withBasePath("/images/phone-tasbih.png")}
@@ -426,14 +426,14 @@ export function HomeClient() {
               </div>
             </div>
 
-            <StaggerContainer className="relative z-10 mt-6 grid grid-cols-1 gap-4 md:grid-cols-3 lg:mt-0">
+            <StaggerContainer className="relative z-10 mt-6 grid grid-cols-1 gap-5 md:grid-cols-3 lg:mt-0">
               {CORE_FEATURES.map((card) => {
                 const Icon = card.icon;
                 return (
                   <StaggerItem key={card.title}>
                     <SmoothCard className="h-full">
                       <article
-                        className={`group flex h-full flex-col rounded-[18px] p-6 transition-shadow duration-300 hover:shadow-[0_14px_28px_rgba(11,75,55,0.08)] sm:p-7 ${card.bgClass}`}
+                        className={`group flex h-full flex-col rounded-[18px] p-6 transition-shadow duration-300 hover:shadow-[0_14px_28px_rgba(11,75,55,0.08)] sm:p-8 lg:p-9 ${card.bgClass}`}
                       >
                         <Icon
                           className="h-6 w-6 text-[#0B4B37] transition-transform duration-300 group-hover:scale-105"
@@ -456,12 +456,12 @@ export function HomeClient() {
 
         {/* 4. STEP-BY-STEP GUIDES SECTION */}
         <section id="guides" className="py-6 sm:py-10">
-          <div className="mx-auto max-w-[1080px] px-5 sm:px-8">
+          <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12">
             <FadeInUp>
-              <div className="emerald-surface overflow-hidden rounded-[24px] p-8 text-white sm:p-12 lg:p-14">
+              <div className="emerald-surface overflow-hidden rounded-[24px] p-8 text-white sm:p-12 lg:p-14 xl:p-16">
                 <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
                   {/* Tightly Overlapped Wudu & Salah Phones */}
-                  <div className="relative mx-auto flex w-full max-w-[400px] items-start justify-center lg:col-span-6 lg:max-w-none">
+                  <div className="relative mx-auto flex w-full max-w-[460px] items-start justify-center lg:col-span-6 lg:max-w-none">
                     <ParallaxPhone
                       offsetY={[-14, 14]}
                       initialX={-16}
@@ -469,7 +469,7 @@ export function HomeClient() {
                       floatDuration={6.2}
                       floatDistance={6}
                       floatDelay={0}
-                      className="relative z-10 w-[50%] max-w-[225px]"
+                      className="relative z-10 w-[50%] max-w-[245px] xl:max-w-[275px]"
                     >
                       <motion.div
                         animate={{
@@ -501,7 +501,7 @@ export function HomeClient() {
                       floatDuration={6.2}
                       floatDistance={6}
                       floatDelay={1.4}
-                      className="relative z-20 -ml-14 mt-8 w-[50%] max-w-[225px] sm:-ml-16 sm:mt-10"
+                      className="relative z-20 -ml-14 mt-8 w-[50%] max-w-[245px] xl:max-w-[275px] sm:-ml-16 sm:mt-10"
                     >
                       <motion.div
                         animate={{
@@ -539,7 +539,7 @@ export function HomeClient() {
                         STEP BY STEP
                       </span>
                     </h2>
-                    <p className="mt-4 max-w-[430px] text-[13.5px] leading-[1.6] text-white/75">
+                    <p className="mt-4 max-w-[520px] text-[13.5px] leading-[1.6] text-white/75">
                       Illustrated guides walk you through Wudu, Ghusl, Salah,
                       Salat al-Tasbih and Salat al-Janaza — every step in
                       Arabic, English and Urdu.
@@ -601,10 +601,10 @@ export function HomeClient() {
 
         {/* 5. WHOLE DEEN SECTION */}
         <section id="explore" className="py-14 sm:py-20">
-          <div className="mx-auto max-w-[1080px] px-5 sm:px-8">
+          <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12">
             <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
               {/* Left Heading + 3×3 Tile Grid */}
-              <div className="lg:col-span-5">
+              <div className="lg:col-span-6">
                 <FadeInUp>
                   <h2 className="uppercase tracking-tight text-[#0B4B37]">
                     <RevealText
@@ -617,7 +617,7 @@ export function HomeClient() {
                       YOUR WHOLE DEEN
                     </span>
                   </h2>
-                  <p className="mt-3.5 max-w-[360px] text-[13.5px] leading-[1.6] text-[#5F6A64]">
+                  <p className="mt-3.5 max-w-[460px] text-[13.5px] leading-[1.6] text-[#5F6A64]">
                     Beyond daily prayer, explore guides and tools for every
                     season of life — from Hajj and Zakat to naming your child.
                   </p>
@@ -625,7 +625,7 @@ export function HomeClient() {
 
                 <StaggerContainer
                   staggerChildren={0.05}
-                  className="mt-7 grid grid-cols-3 gap-2.5"
+                  className="mt-7 grid grid-cols-3 gap-3"
                 >
                   {DEEN_TILES.map((tile) => (
                     <StaggerItem key={tile.title}>
@@ -636,7 +636,7 @@ export function HomeClient() {
                           stiffness: 340,
                           damping: 22,
                         }}
-                        className={`flex h-full min-h-[70px] flex-col justify-center rounded-[10px] px-3 py-3 transition-shadow duration-200 hover:shadow-md ${tile.bg}`}
+                        className={`flex h-full min-h-[80px] flex-col justify-center rounded-[10px] px-4 py-3.5 transition-shadow duration-200 hover:shadow-md ${tile.bg}`}
                       >
                         <span className="text-[11.5px] font-bold leading-tight tracking-tight text-[#0B4B37] sm:text-[12px] whitespace-nowrap">
                           {tile.title}
@@ -651,7 +651,7 @@ export function HomeClient() {
               </div>
 
               {/* Right Tightly Overlapping Alarms & Categories Phones */}
-              <div className="relative mx-auto flex w-full max-w-[440px] items-start justify-center lg:col-span-7 lg:max-w-none lg:justify-end">
+              <div className="relative mx-auto flex w-full max-w-[480px] items-start justify-center lg:col-span-6 lg:max-w-none lg:justify-end">
                 <ParallaxPhone
                   offsetY={[16, -16]}
                   initialX={-14}
@@ -659,7 +659,7 @@ export function HomeClient() {
                   floatDuration={6.1}
                   floatDistance={6}
                   floatDelay={0.2}
-                  className="relative z-20 mt-10 w-[50%] max-w-[255px] sm:mt-12"
+                  className="relative z-20 mt-10 w-[50%] max-w-[265px] xl:max-w-[300px] sm:mt-12"
                 >
                   <Image
                     src={withBasePath("/images/phone-alarms.png")}
@@ -679,7 +679,7 @@ export function HomeClient() {
                   floatDuration={6.5}
                   floatDistance={6}
                   floatDelay={1.6}
-                  className="relative z-10 -ml-14 w-[50%] max-w-[255px] sm:-ml-16"
+                  className="relative z-10 -ml-14 w-[50%] max-w-[265px] xl:max-w-[300px] sm:-ml-16"
                 >
                   <Image
                     src={withBasePath("/images/phone-categories.png")}
@@ -697,9 +697,9 @@ export function HomeClient() {
 
         {/* 6. WHY MUSLIMS CHOOSE HIDAYAH PRO + QURAN VERSE BANNER */}
         <section className="py-10 sm:py-14">
-          <div className="mx-auto max-w-[1080px] px-5 sm:px-8">
+          <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12">
             {/* 3-column header matching exact PDF column alignment */}
-            <FadeInUp className="grid grid-cols-1 items-end gap-4 md:grid-cols-3">
+            <FadeInUp className="grid grid-cols-1 items-end gap-5 md:grid-cols-3">
               <h2 className="uppercase tracking-tight text-[#0B4B37] md:col-span-2">
                 <RevealText
                   delay={0.04}
@@ -720,14 +720,14 @@ export function HomeClient() {
               </p>
             </FadeInUp>
 
-            <StaggerContainer className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+            <StaggerContainer className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
               {WHY_CARDS.map((card) => {
                 const Icon = card.icon;
                 return (
                   <StaggerItem key={card.title}>
                     <SmoothCard className="h-full">
                       <article
-                        className={`group flex h-full flex-col rounded-[18px] p-6 transition-shadow duration-300 hover:shadow-[0_14px_28px_rgba(11,75,55,0.08)] sm:p-7 ${card.bgClass}`}
+                        className={`group flex h-full flex-col rounded-[18px] p-6 transition-shadow duration-300 hover:shadow-[0_14px_28px_rgba(11,75,55,0.08)] sm:p-8 lg:p-9 ${card.bgClass}`}
                       >
                         <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#0B4B37]/45 text-[#0B4B37] transition-transform duration-300 group-hover:scale-105">
                           <Icon className="h-[17px] w-[17px]" strokeWidth={1.6} />
@@ -815,7 +815,7 @@ export function HomeClient() {
 
         {/* 7. FAQ SECTION */}
         <section id="faq" className="py-14 sm:py-20">
-          <div className="mx-auto max-w-[1080px] px-5 sm:px-8">
+          <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
               <FadeInUp className="lg:col-span-4">
                 <h2 className="uppercase tracking-tight text-[#0B4B37]">
@@ -890,11 +890,11 @@ export function HomeClient() {
 
         {/* 8. BOTTOM CTA BANNER */}
         <section id="download" className="pb-12 pt-4 sm:pb-16">
-          <div className="mx-auto max-w-[1080px] px-5 sm:px-8">
+          <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12">
             <FadeInUp>
-              <div className="emerald-surface overflow-hidden rounded-[24px] px-8 pt-10 pb-0 text-white sm:px-14 sm:pt-12">
+              <div className="emerald-surface overflow-hidden rounded-[24px] px-8 pt-10 pb-0 text-white sm:px-14 sm:pt-14">
                 <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
-                  <FadeInUp delay={0.1} className="lg:col-span-7 lg:pb-12">
+                  <FadeInUp delay={0.1} className="lg:col-span-7 lg:pb-14">
                     <h2 className="uppercase tracking-tight text-white">
                       <RevealText
                         delay={0.05}
@@ -906,7 +906,7 @@ export function HomeClient() {
                         JOURNEY TODAY
                       </span>
                     </h2>
-                    <p className="mt-3.5 max-w-[400px] text-[13.5px] leading-[1.6] text-white/80">
+                    <p className="mt-3.5 max-w-[480px] text-[13.5px] leading-[1.6] text-white/80">
                       Download Hidayah Pro and keep your Salah, Dhikr and
                       learning close — every single day.
                     </p>
@@ -920,7 +920,7 @@ export function HomeClient() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, amount: 0.15 }}
                       transition={{ duration: 0.85, ease: STANDARD_EASE }}
-                      className="w-[260px] sm:w-[295px] lg:w-[320px]"
+                      className="w-[265px] sm:w-[310px] lg:w-[350px] xl:w-[385px]"
                     >
                       <Image
                         src={withBasePath("/images/phone-cta-home.png")}

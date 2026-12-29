@@ -49,7 +49,7 @@ export default function SupportPage() {
     <div className="min-h-screen bg-[#F7F5EE] text-[#0D4A36]">
       <Navbar />
 
-      <main className="mx-auto max-w-[1140px] px-5 py-12 sm:px-8 sm:py-16">
+      <main className="w-full px-4 py-12 sm:px-6 lg:px-10 xl:px-12 sm:py-16">
         <header className="emerald-surface rounded-[28px] p-8 text-white sm:p-12">
           <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E5C56B]">
             Help center
