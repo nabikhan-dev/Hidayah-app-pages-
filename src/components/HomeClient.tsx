@@ -30,6 +30,7 @@ import {
 } from "./MotionPrimitives";
 import { Navbar } from "./Navbar";
 import { StoreButtons } from "./StoreButtons";
+import { withBasePath } from "@/lib/basePath";
 
 const PRAYERS = [
   { name: "Fajr", time: "4:18 AM", icon: Sunrise },
@@ -336,7 +337,7 @@ export function HomeClient() {
                 className="relative z-10 mx-auto mt-8 w-[260px] sm:w-[290px] lg:absolute lg:right-6 lg:top-0 lg:mt-0 lg:w-[290px] xl:w-[310px]"
               >
                 <Image
-                  src="/images/phone-hero-home.png"
+                  src={withBasePath("/images/phone-hero-home.png")}
                   alt="Hidayah Pro home screen showing Maghrib at 5:01 PM, next prayer countdown, five daily prayers, quick actions and Daily Hadith"
                   width={438}
                   height={840}
@@ -414,7 +415,7 @@ export function HomeClient() {
                   className="relative z-0 w-[220px] sm:w-[245px] lg:-mb-24 lg:w-[250px]"
                 >
                   <Image
-                    src="/images/phone-tasbih.png"
+                    src={withBasePath("/images/phone-tasbih.png")}
                     alt="Hidayah Pro Tasbih Counter showing SubhanAllah recitation, recommended Azkar, circular progress ring and daily goal 33"
                     width={373}
                     height={717}
@@ -482,7 +483,7 @@ export function HomeClient() {
                         }}
                       >
                         <Image
-                          src="/images/phone-wudu.png"
+                          src={withBasePath("/images/phone-wudu.png")}
                           alt="Hidayah Pro step-by-step Wudu and Ghusl illustrated guide"
                           width={357}
                           height={685}
@@ -514,7 +515,7 @@ export function HomeClient() {
                         }}
                       >
                         <Image
-                          src="/images/phone-salah.png"
+                          src={withBasePath("/images/phone-salah.png")}
                           alt="Hidayah Pro step-by-step Salah, Salat al-Tasbih and Salat al-Janaza guide"
                           width={357}
                           height={685}
@@ -661,7 +662,7 @@ export function HomeClient() {
                   className="relative z-20 mt-10 w-[50%] max-w-[255px] sm:mt-12"
                 >
                   <Image
-                    src="/images/phone-alarms.png"
+                    src={withBasePath("/images/phone-alarms.png")}
                     alt="Hidayah Pro prayer Alarms screen with individual Fard, Nafl and custom Azan toggles"
                     width={373}
                     height={717}
@@ -681,7 +682,7 @@ export function HomeClient() {
                   className="relative z-10 -ml-14 w-[50%] max-w-[255px] sm:-ml-16"
                 >
                   <Image
-                    src="/images/phone-categories.png"
+                    src={withBasePath("/images/phone-categories.png")}
                     alt="Hidayah Pro All Categories sheet showing Masjids, Hajj, Umrah, Zakat, Kids, Hijri Calendar, Baby Names, Seerat-un-Nabi and Islamy Kitab"
                     width={373}
                     height={717}
@@ -922,7 +923,7 @@ export function HomeClient() {
                       className="w-[260px] sm:w-[295px] lg:w-[320px]"
                     >
                       <Image
-                        src="/images/phone-cta-home.png"
+                        src={withBasePath("/images/phone-cta-home.png")}
                         alt="Hidayah Pro mobile screen preview showing Maghrib countdown and daily prayers"
                         width={464}
                         height={552}

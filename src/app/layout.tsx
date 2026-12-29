@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Cormorant_Garamond, Amiri } from "next/font/google";
 import { MotionProvider } from "@/components/MotionProvider";
+import { withBasePath } from "@/lib/basePath";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -33,7 +34,10 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
+    (
+      process.env.NEXT_PUBLIC_SITE_URL ??
+      "https://nabikhan-dev.github.io/Hidayah-app-pages-"
+    ).replace(/\/?$/, "/")
   ),
   title: {
     default: "Hidayah Pro — Your Daily Islamic Companion",
@@ -44,8 +48,8 @@ export const metadata: Metadata = {
   authors: [{ name: "Stratix Solutions" }],
   creator: "Stratix Solutions",
   icons: {
-    icon: "/images/hidayah-mark.png",
-    apple: "/images/hidayah-mark.png",
+    icon: withBasePath("/images/hidayah-mark.png"),
+    apple: withBasePath("/images/hidayah-mark.png"),
   },
   openGraph: {
     type: "website",
@@ -54,7 +58,7 @@ export const metadata: Metadata = {
       "Never miss a prayer. Prayer times, Qibla compass, Tasbih, Quran, Duas and step-by-step guides in one calm app.",
     images: [
       {
-        url: "/images/og-hero.png",
+        url: "./images/og-hero.png",
         width: 1708,
         height: 1499,
         alt: "Hidayah Pro Islamic companion app preview",
@@ -66,7 +70,7 @@ export const metadata: Metadata = {
     title: "Hidayah Pro — Your Daily Islamic Companion",
     description:
       "Prayer times, Qibla, Quran, Duas and step-by-step guides for Wudu and Salah in one calm app.",
-    images: ["/images/og-hero.png"],
+    images: ["./images/og-hero.png"],
   },
 };
 

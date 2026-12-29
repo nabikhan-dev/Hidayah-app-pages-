@@ -7,6 +7,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { STANDARD_EASE } from "./MotionPrimitives";
+import { withBasePath } from "@/lib/basePath";
 
 const NAV_ITEMS = [
   { id: "features", label: "Features", href: "/#features" },
@@ -77,7 +78,7 @@ export function Navbar() {
           className="flex items-center shrink-0 transition-opacity hover:opacity-85"
         >
           <Image
-            src="/images/logo.png"
+            src={withBasePath("/images/logo.png")}
             alt="Hidayah Pro"
             width={142}
             height={31}
