@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@source "../";
+
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-arabic: var(--font-amiri), "Traditional Arabic", serif;
+
+  --color-cream: #f8f7f2;
+  --color-emerald-deep: #0b4b37;
+  --color-emerald-darker: #083b2b;
+  --color-gold: #c8a84e;
+  --color-gold-soft: #f3dc8e;
+  --color-mint-soft: #dfe9e0;
+  --color-sand-soft: #f2e5ba;
+  --color-ink: #0b4b37;
+  --color-ink-muted: #5f6a64;
+  --color-border-warm: #eae6db;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f8f7f2;
+  color: #0b4b37;
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Deep forest green surface with subtle large-scale Islamic geometric line pattern */
+.emerald-surface {
+  position: relative;
+  background-color: #0e4a36;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.045' stroke-width='1.5'%3E%3Crect x='24' y='24' width='112' height='112'/%3E%3Crect x='24' y='24' width='112' height='112' transform='rotate(45 80 80)'/%3E%3Ccircle cx='80' cy='80' r='22'/%3E%3Cpath d='M80 0 L80 24 M80 136 L80 160 M0 80 L24 80 M136 80 L160 80'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  background-repeat: repeat;
+}
+
+/* Realistic elevated device drop shadow */
+.phone-shadow {
+  filter: drop-shadow(0 22px 34px rgba(7, 42, 31, 0.22)) drop-shadow(0 6px 12px rgba(7, 42, 31, 0.1));
+}
+
+.phone-shadow-dark {
+  filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.34)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.18));
+}
+
+/* Anchor scroll margin for sticky navbar */
+section[id],
+div[id] {
+  scroll-margin-top: 104px;
+}
+
+::selection {
+  background-color: #f3dc8e;
+  color: #0b4b37;
+}
