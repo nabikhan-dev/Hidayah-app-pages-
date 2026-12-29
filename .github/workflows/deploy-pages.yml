@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -51,6 +52,46 @@ jobs:
     runs-on: ubuntu-latest
     needs: build
     steps:
+      - name: Ensure Pages workflow deployment takes precedence
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          echo "Attempting to switch GitHub Pages build_type to workflow..."
+          curl -sS -o /tmp/pages_resp.txt -w "Pages API HTTP %{http_code}\n" \
+            -X PUT \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/pages" \
+            -d '{"build_type":"workflow"}' || true
+          cat /tmp/pages_resp.txt || true
+          echo ""
+
+          echo "Waiting for any legacy 'pages build and deployment' run on $GITHUB_SHA to finish..."
+          sleep 10
+          for i in $(seq 1 18); do
+            STATUS=$(curl -sS \
+              -H "Authorization: Bearer $GITHUB_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA" \
+              | python3 -c '
+          import sys, json
+          d = json.load(sys.stdin)
+          active = [
+              r.get("status")
+              for r in d.get("workflow_runs", [])
+              if r.get("name") == "pages build and deployment"
+              and r.get("status") in ("queued", "in_progress", "waiting", "pending")
+          ]
+          print("ACTIVE" if active else "IDLE")
+          ')
+            echo "Poll $i: legacy Pages run is $STATUS"
+            if [ "$STATUS" = "IDLE" ]; then
+              sleep 5
+              break
+            fi
+            sleep 5
+          done
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
