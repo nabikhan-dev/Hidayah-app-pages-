@@ -188,23 +188,23 @@ export function HomeClient() {
 
       <main id="main-content">
         {/* 1. HERO SECTION */}
-        <section className="relative pt-8 pb-10 sm:pt-12 sm:pb-14">
+        <section className="relative pt-10 pb-10 sm:pt-12 sm:pb-14 lg:pt-16">
           <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
             <div className="relative">
               {/* Headline sits above left side of the green card */}
               <div className="lg:max-w-[64%]">
-                <h1 className="text-[#0B4B37] tracking-tight">
+                <h1 className="text-[#114835] tracking-[-0.02em]">
                   <RevealText
                     immediate
                     delay={0.05}
-                    className="text-[38px] font-extrabold uppercase leading-[1.04] sm:text-[48px] lg:text-[54px] xl:text-[62px]"
+                    className="text-[40px] font-bold uppercase leading-[1.08] sm:text-[54px] lg:text-[62px] xl:text-[66px]"
                   >
                     YOUR DAILY
                   </RevealText>
                   <RevealText
                     immediate
                     delay={0.14}
-                    className="font-serif text-[40px] font-normal italic uppercase leading-[1.06] text-[#0B4B37] sm:text-[50px] lg:text-[56px] xl:text-[64px]"
+                    className="text-[40px] font-normal italic uppercase leading-[1.08] text-[#114835] sm:text-[54px] lg:text-[62px] xl:text-[66px]"
                   >
                     PATH TO HIDAYAH PRO
                   </RevealText>
@@ -220,9 +220,9 @@ export function HomeClient() {
                   delay: 0.18,
                   ease: STANDARD_EASE,
                 }}
-                className="emerald-surface mt-5 w-full rounded-[22px] p-7 text-white sm:p-9 lg:px-12 lg:py-12 xl:px-14"
+                className="emerald-surface mt-7 w-full rounded-[28px] p-7 text-white sm:p-10 lg:px-11 lg:py-11"
               >
-                <div className="lg:max-w-[58%] xl:max-w-[56%]">
+                <div className="lg:max-w-[56%] xl:max-w-[54%]">
                   <motion.p
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -231,7 +231,7 @@ export function HomeClient() {
                       delay: 0.3,
                       ease: STANDARD_EASE,
                     }}
-                    className="text-[12px] font-medium italic text-[#C8A84E]"
+                    className="text-[13px] font-medium text-[#C9AE59] sm:text-[14px]"
                   >
                     Never miss a prayer azan alarms for all five
                   </motion.p>
@@ -243,7 +243,7 @@ export function HomeClient() {
                       delay: 0.38,
                       ease: STANDARD_EASE,
                     }}
-                    className="mt-2.5 text-[18px] font-medium leading-[1.45] text-[#F6F7F2] sm:text-[20px]"
+                    className="mt-3 max-w-[540px] text-[20px] font-medium leading-[1.35] text-white sm:text-[24px] lg:text-[27px]"
                   >
                     Prayer times, Qibla, Quran, Duas and step-by-step guides for
                     Wudu and Salah, in English and Urdu, in one calm app.
@@ -258,7 +258,7 @@ export function HomeClient() {
                       ease: STANDARD_EASE,
                     }}
                   >
-                    <StoreButtons className="mt-5" />
+                    <StoreButtons className="mt-6" />
                   </motion.div>
 
                   {/* Interactive 5-Prayer Mini-Strip */}
@@ -272,7 +272,7 @@ export function HomeClient() {
                       delay: 0.54,
                       ease: STANDARD_EASE,
                     }}
-                    className="mt-7 grid grid-cols-5 gap-1.5 rounded-[14px] border border-white/10 bg-[#145842]/70 p-2"
+                    className="mt-10 grid max-w-[560px] grid-cols-5 gap-2 rounded-[20px] bg-white/[0.12] px-3 py-3 sm:px-4 sm:py-3.5"
                   >
                     {PRAYERS.map((prayer, index) => {
                       const Icon = prayer.icon;
@@ -291,10 +291,10 @@ export function HomeClient() {
                             ease: STANDARD_EASE,
                           }}
                           whileTap={{ scale: 0.96 }}
-                          className={`relative flex flex-col items-center justify-center rounded-[10px] px-1 py-2.5 text-center transition-colors duration-200 cursor-pointer sm:px-2 sm:py-3 ${
+                          className={`relative flex flex-col items-center justify-center rounded-[16px] px-1.5 py-3.5 text-center transition-colors duration-200 cursor-pointer sm:px-2 sm:py-4 ${
                             isActive
-                              ? "text-[#E5C56B]"
-                              : "text-white/80 hover:text-white"
+                              ? "text-[#E9CB6D]"
+                              : "text-white/85 hover:text-white"
                           }`}
                         >
                           {isActive && (
@@ -305,17 +305,17 @@ export function HomeClient() {
                                 stiffness: 360,
                                 damping: 30,
                               }}
-                              className="absolute inset-0 rounded-[10px] border border-[#C8A84E]/75 bg-[#C8A84E]/15"
+                              className="absolute inset-0 rounded-[16px] border border-[#D7B95D] bg-[#B49B4E]/35"
                             />
                           )}
-                          <span className="relative z-10 text-[10px] font-medium sm:text-[11px]">
+                          <span className="relative z-10 text-[12px] font-medium sm:text-[13px]">
                             {prayer.name}
                           </span>
                           <Icon
-                            className="relative z-10 my-1.5 h-4 w-4 sm:h-[17px] sm:w-[17px]"
+                            className="relative z-10 my-3.5 h-5 w-5 sm:my-4 sm:h-6 sm:w-6"
                             strokeWidth={1.6}
                           />
-                          <span className="relative z-10 text-[9px] font-medium tabular-nums sm:text-[10px]">
+                          <span className="relative z-10 text-[12px] font-medium tabular-nums sm:text-[13px]">
                             {prayer.time}
                           </span>
                         </motion.button>
@@ -325,16 +325,16 @@ export function HomeClient() {
                 </div>
               </motion.div>
 
-              {/* Right Hero Phone overlapping headline & resting on emerald card */}
+              {/* Right Hero Phone flush to bottom of emerald card, protruding above */}
               <ParallaxPhone
                 immediate
                 delay={0.2}
                 initialX={18}
-                offsetY={[14, -18]}
+                offsetY={[8, -10]}
                 float
                 floatDuration={5.6}
-                floatDistance={7}
-                className="relative z-10 mx-auto mt-8 w-[260px] sm:w-[290px] lg:absolute lg:right-8 xl:right-10 lg:top-0 lg:mt-0 lg:w-[310px] xl:w-[350px]"
+                floatDistance={5}
+                className="relative z-10 mx-auto mt-8 w-[270px] sm:w-[320px] lg:absolute lg:right-8 xl:right-10 lg:bottom-0 lg:mt-0 lg:w-[330px] xl:w-[355px]"
               >
                 <Image
                   src={withBasePath("/images/phone-hero-home.png")}

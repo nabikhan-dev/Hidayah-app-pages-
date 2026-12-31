@@ -90,7 +90,7 @@ export function Navbar() {
         {/* Center pill navigation (desktop) */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-0.5 rounded-full bg-[#F0EDE4] p-1"
+          className="hidden md:flex items-center gap-2 rounded-full border border-[#EAE3D2] bg-[#FDFBF6] px-2 py-1.5 shadow-[0_6px_20px_rgba(11,75,55,0.06)]"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = isHome && activeId === item.id;
@@ -99,17 +99,17 @@ export function Navbar() {
                 key={item.id}
                 href={item.href}
                 onClick={() => isHome && setActiveId(item.id)}
-                className={`relative rounded-full px-4 py-1.5 text-[12.5px] font-medium transition-colors duration-200 ${
+                className={`relative rounded-full px-5 py-1.5 text-[13.5px] font-medium transition-colors duration-200 ${
                   isActive
                     ? "text-white"
-                    : "text-[#4A5650] hover:text-[#0B4B37]"
+                    : "text-[#4A5650] hover:text-[#134A37]"
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="nav-active-pill"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-[#0B4B37]"
+                    className="absolute inset-0 rounded-full bg-[#134A37]"
                   />
                 )}
                 <span className="relative z-10">{item.label}</span>
@@ -128,7 +128,7 @@ export function Navbar() {
           >
             <Link
               href="/#download"
-              className="inline-flex items-center justify-center rounded-full bg-[#0B4B37] px-5 py-2.5 text-[12.5px] font-medium text-white transition-colors duration-200 hover:bg-[#083B2B]"
+              className="inline-flex items-center justify-center rounded-full bg-[#134A37] px-7 py-2.5 text-[13.5px] font-medium text-white transition-colors duration-200 hover:bg-[#0C3829]"
             >
               Download App
             </Link>
