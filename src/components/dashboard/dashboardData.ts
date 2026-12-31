@@ -12,6 +12,20 @@ export type FeedbackStatus = "Open" | "In Review" | "Planned" | "Resolved";
 export interface KpiMetrics {
   totalDownloads: number;
   downloadsDelta: string;
+  allTimeInstalls: number;
+  activeDeviceInstalls: number;
+  activeInstallRate: number;
+  firstTimeInstalls: number;
+  reinstalls: number;
+  appUpdates: number;
+  uninstalls: number;
+  uninstallDelta: string;
+  netInstalls: number;
+  wau: number;
+  mau: number;
+  stickiness: number;
+  anrRate: string;
+  avgSessionMin: number;
   avgRating: number;
   googlePlayRating: number;
   appStoreRating: number;
@@ -33,6 +47,9 @@ export interface DownloadSeriesPoint {
   android: number;
   ios: number;
   activeUsers: number;
+  uninstalls: number;
+  reinstalls: number;
+  netInstalls: number;
 }
 
 export interface RatingBucket {
@@ -57,10 +74,62 @@ export interface RegionItem {
   downloads: number;
   androidDownloads: number;
   iosDownloads: number;
+  activeDevices: number;
+  uninstallRate: string;
   share: number;
   growth: string;
   primaryLang: AppLanguage;
   avgRating: number;
+}
+
+export interface AcquisitionChannel {
+  id: string;
+  name: string;
+  subtitle: string;
+  share: number;
+  installs: number;
+  androidInstalls: number;
+  iosInstalls: number;
+  conversionPct: number;
+  trend: string;
+  color: string;
+}
+
+export interface RetentionCohort {
+  cohort: string;
+  cohortSize: number;
+  d1: number | null;
+  d7: number | null;
+  d14: number | null;
+  d30: number | null;
+  d60: number | null;
+}
+
+export interface LiveActivityEvent {
+  id: string;
+  type: "install" | "reinstall" | "update" | "rating";
+  title: string;
+  detail: string;
+  location: string;
+  platform: "android" | "ios";
+  version: string;
+  timeAgo: string;
+}
+
+export interface DeviceModelItem {
+  model: string;
+  platform: "android" | "ios";
+  os: string;
+  devices: number;
+  share: number;
+  crashFree: string;
+}
+
+export interface FormFactorItem {
+  label: string;
+  share: number;
+  devices: number;
+  avgSessionMin: number;
 }
 
 export interface FeatureUsageItem {
@@ -137,6 +206,20 @@ export const KPI_DATA: Record<TimeRange, Record<PlatformFilter, KpiMetrics>> = {
     all: {
       totalDownloads: 14820,
       downloadsDelta: "+14.2%",
+      allTimeInstalls: 648300,
+      activeDeviceInstalls: 412840,
+      activeInstallRate: 63.7,
+      firstTimeInstalls: 14820,
+      reinstalls: 2140,
+      appUpdates: 48620,
+      uninstalls: 1680,
+      uninstallDelta: "-4.2%",
+      netInstalls: 15280,
+      wau: 118400,
+      mau: 248600,
+      stickiness: 16.8,
+      anrRate: "0.04%",
+      avgSessionMin: 6.8,
       avgRating: 4.94,
       googlePlayRating: 5.0,
       appStoreRating: 4.86,
@@ -155,6 +238,20 @@ export const KPI_DATA: Record<TimeRange, Record<PlatformFilter, KpiMetrics>> = {
     android: {
       totalDownloads: 9190,
       downloadsDelta: "+15.8%",
+      allTimeInstalls: 414910,
+      activeDeviceInstalls: 258420,
+      activeInstallRate: 62.3,
+      firstTimeInstalls: 9190,
+      reinstalls: 1390,
+      appUpdates: 30420,
+      uninstalls: 1120,
+      uninstallDelta: "-3.8%",
+      netInstalls: 9460,
+      wau: 73900,
+      mau: 156400,
+      stickiness: 16.5,
+      anrRate: "0.05%",
+      avgSessionMin: 6.6,
       avgRating: 5.0,
       googlePlayRating: 5.0,
       appStoreRating: 4.86,
@@ -173,6 +270,20 @@ export const KPI_DATA: Record<TimeRange, Record<PlatformFilter, KpiMetrics>> = {
     ios: {
       totalDownloads: 5630,
       downloadsDelta: "+11.7%",
+      allTimeInstalls: 233390,
+      activeDeviceInstalls: 154420,
+      activeInstallRate: 66.2,
+      firstTimeInstalls: 5630,
+      reinstalls: 750,
+      appUpdates: 18200,
+      uninstalls: 560,
+      uninstallDelta: "-5.1%",
+      netInstalls: 5820,
+      wau: 44500,
+      mau: 92200,
+      stickiness: 17.2,
+      anrRate: "0.02%",
+      avgSessionMin: 7.1,
       avgRating: 4.86,
       googlePlayRating: 5.0,
       appStoreRating: 4.86,
@@ -193,6 +304,20 @@ export const KPI_DATA: Record<TimeRange, Record<PlatformFilter, KpiMetrics>> = {
     all: {
       totalDownloads: 62450,
       downloadsDelta: "+22.4%",
+      allTimeInstalls: 648300,
+      activeDeviceInstalls: 412840,
+      activeInstallRate: 63.7,
+      firstTimeInstalls: 62450,
+      reinstalls: 8920,
+      appUpdates: 194500,
+      uninstalls: 6840,
+      uninstallDelta: "-6.4%",
+      netInstalls: 64530,
+      wau: 126500,
+      mau: 264200,
+      stickiness: 17.0,
+      anrRate: "0.04%",
+      avgSessionMin: 6.8,
       avgRating: 4.94,
       googlePlayRating: 5.0,
       appStoreRating: 4.86,
@@ -211,6 +336,20 @@ export const KPI_DATA: Record<TimeRange, Record<PlatformFilter, KpiMetrics>> = {
     android: {
       totalDownloads: 39340,
       downloadsDelta: "+24.1%",
+      allTimeInstalls: 414910,
+      activeDeviceInstalls: 258420,
+      activeInstallRate: 62.3,
+      firstTimeInstalls: 39340,
+      reinstalls: 5740,
+      appUpdates: 122800,
+      uninstalls: 4510,
+      uninstallDelta: "-5.9%",
+      netInstalls: 40570,
+      wau: 79400,
+      mau: 166500,
+      stickiness: 17.0,
+      anrRate: "0.05%",
+      avgSessionMin: 6.7,
       avgRating: 5.0,
       googlePlayRating: 5.0,
       appStoreRating: 4.86,
@@ -229,6 +368,20 @@ export const KPI_DATA: Record<TimeRange, Record<PlatformFilter, KpiMetrics>> = {
     ios: {
       totalDownloads: 23110,
       downloadsDelta: "+19.6%",
+      allTimeInstalls: 233390,
+      activeDeviceInstalls: 154420,
+      activeInstallRate: 66.2,
+      firstTimeInstalls: 23110,
+      reinstalls: 3180,
+      appUpdates: 71700,
+      uninstalls: 2330,
+      uninstallDelta: "-7.2%",
+      netInstalls: 23960,
+      wau: 47100,
+      mau: 97700,
+      stickiness: 17.0,
+      anrRate: "0.02%",
+      avgSessionMin: 7.2,
       avgRating: 4.86,
       googlePlayRating: 5.0,
       appStoreRating: 4.86,
@@ -249,6 +402,20 @@ export const KPI_DATA: Record<TimeRange, Record<PlatformFilter, KpiMetrics>> = {
     all: {
       totalDownloads: 184900,
       downloadsDelta: "+31.8%",
+      allTimeInstalls: 648300,
+      activeDeviceInstalls: 412840,
+      activeInstallRate: 63.7,
+      firstTimeInstalls: 184900,
+      reinstalls: 26480,
+      appUpdates: 548200,
+      uninstalls: 21340,
+      uninstallDelta: "-8.1%",
+      netInstalls: 190040,
+      wau: 132800,
+      mau: 278400,
+      stickiness: 16.6,
+      anrRate: "0.04%",
+      avgSessionMin: 6.9,
       avgRating: 4.93,
       googlePlayRating: 5.0,
       appStoreRating: 4.85,
@@ -267,6 +434,20 @@ export const KPI_DATA: Record<TimeRange, Record<PlatformFilter, KpiMetrics>> = {
     android: {
       totalDownloads: 118340,
       downloadsDelta: "+33.5%",
+      allTimeInstalls: 414910,
+      activeDeviceInstalls: 258420,
+      activeInstallRate: 62.3,
+      firstTimeInstalls: 118340,
+      reinstalls: 17120,
+      appUpdates: 351400,
+      uninstalls: 14180,
+      uninstallDelta: "-7.4%",
+      netInstalls: 121280,
+      wau: 84200,
+      mau: 176800,
+      stickiness: 16.7,
+      anrRate: "0.05%",
+      avgSessionMin: 6.8,
       avgRating: 5.0,
       googlePlayRating: 5.0,
       appStoreRating: 4.85,
@@ -285,6 +466,20 @@ export const KPI_DATA: Record<TimeRange, Record<PlatformFilter, KpiMetrics>> = {
     ios: {
       totalDownloads: 66560,
       downloadsDelta: "+28.9%",
+      allTimeInstalls: 233390,
+      activeDeviceInstalls: 154420,
+      activeInstallRate: 66.2,
+      firstTimeInstalls: 66560,
+      reinstalls: 9360,
+      appUpdates: 196800,
+      uninstalls: 7160,
+      uninstallDelta: "-9.2%",
+      netInstalls: 68760,
+      wau: 48600,
+      mau: 101600,
+      stickiness: 16.4,
+      anrRate: "0.02%",
+      avgSessionMin: 7.3,
       avgRating: 4.85,
       googlePlayRating: 5.0,
       appStoreRating: 4.85,
@@ -305,6 +500,20 @@ export const KPI_DATA: Record<TimeRange, Record<PlatformFilter, KpiMetrics>> = {
     all: {
       totalDownloads: 648300,
       downloadsDelta: "+118.4%",
+      allTimeInstalls: 648300,
+      activeDeviceInstalls: 412840,
+      activeInstallRate: 63.7,
+      firstTimeInstalls: 648300,
+      reinstalls: 84200,
+      appUpdates: 1842000,
+      uninstalls: 74900,
+      uninstallDelta: "-11.4%",
+      netInstalls: 657600,
+      wau: 146200,
+      mau: 304800,
+      stickiness: 17.2,
+      anrRate: "0.04%",
+      avgSessionMin: 7.0,
       avgRating: 4.92,
       googlePlayRating: 5.0,
       appStoreRating: 4.84,
@@ -323,6 +532,20 @@ export const KPI_DATA: Record<TimeRange, Record<PlatformFilter, KpiMetrics>> = {
     android: {
       totalDownloads: 414910,
       downloadsDelta: "+124.2%",
+      allTimeInstalls: 414910,
+      activeDeviceInstalls: 258420,
+      activeInstallRate: 62.3,
+      firstTimeInstalls: 414910,
+      reinstalls: 54800,
+      appUpdates: 1184000,
+      uninstalls: 49800,
+      uninstallDelta: "-10.8%",
+      netInstalls: 419910,
+      wau: 93400,
+      mau: 194200,
+      stickiness: 17.3,
+      anrRate: "0.05%",
+      avgSessionMin: 6.8,
       avgRating: 5.0,
       googlePlayRating: 5.0,
       appStoreRating: 4.84,
@@ -341,6 +564,20 @@ export const KPI_DATA: Record<TimeRange, Record<PlatformFilter, KpiMetrics>> = {
     ios: {
       totalDownloads: 233390,
       downloadsDelta: "+108.9%",
+      allTimeInstalls: 233390,
+      activeDeviceInstalls: 154420,
+      activeInstallRate: 66.2,
+      firstTimeInstalls: 233390,
+      reinstalls: 29400,
+      appUpdates: 658000,
+      uninstalls: 25100,
+      uninstallDelta: "-12.6%",
+      netInstalls: 237690,
+      wau: 52800,
+      mau: 110600,
+      stickiness: 17.1,
+      anrRate: "0.02%",
+      avgSessionMin: 7.4,
       avgRating: 4.84,
       googlePlayRating: 5.0,
       appStoreRating: 4.84,
@@ -361,53 +598,53 @@ export const KPI_DATA: Record<TimeRange, Record<PlatformFilter, KpiMetrics>> = {
 
 export const DOWNLOAD_SERIES: Record<TimeRange, DownloadSeriesPoint[]> = {
   "7D": [
-    { label: "Thu", android: 1180, ios: 710, activeUsers: 38200 },
-    { label: "Fri", android: 1640, ios: 1020, activeUsers: 45100 },
-    { label: "Sat", android: 1290, ios: 790, activeUsers: 41300 },
-    { label: "Sun", android: 1210, ios: 740, activeUsers: 40600 },
-    { label: "Mon", android: 1260, ios: 770, activeUsers: 41200 },
-    { label: "Tue", android: 1290, ios: 780, activeUsers: 42150 },
-    { label: "Wed", android: 1320, ios: 820, activeUsers: 43210 },
+    { label: "Thu", android: 1180, ios: 710, activeUsers: 38200, uninstalls: 215, reinstalls: 268, netInstalls: 1943 },
+    { label: "Fri", android: 1640, ios: 1020, activeUsers: 45100, uninstalls: 248, reinstalls: 362, netInstalls: 2774 },
+    { label: "Sat", android: 1290, ios: 790, activeUsers: 41300, uninstalls: 236, reinstalls: 298, netInstalls: 2142 },
+    { label: "Sun", android: 1210, ios: 740, activeUsers: 40600, uninstalls: 242, reinstalls: 284, netInstalls: 1992 },
+    { label: "Mon", android: 1260, ios: 770, activeUsers: 41200, uninstalls: 251, reinstalls: 296, netInstalls: 2075 },
+    { label: "Tue", android: 1290, ios: 780, activeUsers: 42150, uninstalls: 246, reinstalls: 312, netInstalls: 2136 },
+    { label: "Wed", android: 1320, ios: 820, activeUsers: 43210, uninstalls: 242, reinstalls: 320, netInstalls: 2218 },
   ],
   "30D": [
-    { label: "Wk 1", android: 3120, ios: 1840, activeUsers: 36400 },
-    { label: "Wk 1+", android: 3480, ios: 2050, activeUsers: 37900 },
-    { label: "Wk 2", android: 3610, ios: 2110, activeUsers: 39200 },
-    { label: "Wk 2+", android: 3920, ios: 2290, activeUsers: 40800 },
-    { label: "Wk 3", android: 3780, ios: 2210, activeUsers: 41500 },
-    { label: "Wk 3+", android: 4140, ios: 2420, activeUsers: 42900 },
-    { label: "Wk 4", android: 4260, ios: 2490, activeUsers: 43600 },
-    { label: "Wk 4+", android: 4510, ios: 2630, activeUsers: 44400 },
-    { label: "Dec 28", android: 4190, ios: 2480, activeUsers: 43900 },
-    { label: "Dec 31", android: 4330, ios: 2590, activeUsers: 44920 },
+    { label: "Wk 1", android: 3120, ios: 1840, activeUsers: 36400, uninstalls: 610, reinstalls: 740, netInstalls: 5090 },
+    { label: "Wk 1+", android: 3480, ios: 2050, activeUsers: 37900, uninstalls: 640, reinstalls: 810, netInstalls: 5700 },
+    { label: "Wk 2", android: 3610, ios: 2110, activeUsers: 39200, uninstalls: 660, reinstalls: 830, netInstalls: 5890 },
+    { label: "Wk 2+", android: 3920, ios: 2290, activeUsers: 40800, uninstalls: 690, reinstalls: 880, netInstalls: 6400 },
+    { label: "Wk 3", android: 3780, ios: 2210, activeUsers: 41500, uninstalls: 675, reinstalls: 860, netInstalls: 6175 },
+    { label: "Wk 3+", android: 4140, ios: 2420, activeUsers: 42900, uninstalls: 705, reinstalls: 940, netInstalls: 6795 },
+    { label: "Wk 4", android: 4260, ios: 2490, activeUsers: 43600, uninstalls: 715, reinstalls: 960, netInstalls: 6995 },
+    { label: "Wk 4+", android: 4510, ios: 2630, activeUsers: 44400, uninstalls: 730, reinstalls: 990, netInstalls: 7400 },
+    { label: "Dec 28", android: 4190, ios: 2480, activeUsers: 43900, uninstalls: 700, reinstalls: 940, netInstalls: 6910 },
+    { label: "Dec 31", android: 4330, ios: 2590, activeUsers: 44920, uninstalls: 715, reinstalls: 970, netInstalls: 7175 },
   ],
   "90D": [
-    { label: "Oct 1", android: 8120, ios: 4560, activeUsers: 33400 },
-    { label: "Oct 9", android: 8480, ios: 4720, activeUsers: 34800 },
-    { label: "Oct 17", android: 8910, ios: 5010, activeUsers: 36100 },
-    { label: "Oct 25", android: 9320, ios: 5190, activeUsers: 37900 },
-    { label: "Nov 2", android: 9640, ios: 5410, activeUsers: 39200 },
-    { label: "Nov 10", android: 9980, ios: 5620, activeUsers: 40500 },
-    { label: "Nov 18", android: 10290, ios: 5790, activeUsers: 41900 },
-    { label: "Nov 26", android: 10540, ios: 5930, activeUsers: 42800 },
-    { label: "Dec 4", android: 10720, ios: 6040, activeUsers: 43700 },
-    { label: "Dec 12", android: 10910, ios: 6180, activeUsers: 44800 },
-    { label: "Dec 20", android: 10680, ios: 6020, activeUsers: 45400 },
-    { label: "Dec 31", android: 10750, ios: 6090, activeUsers: 46200 },
+    { label: "Oct 1", android: 8120, ios: 4560, activeUsers: 33400, uninstalls: 1580, reinstalls: 1840, netInstalls: 12940 },
+    { label: "Oct 9", android: 8480, ios: 4720, activeUsers: 34800, uninstalls: 1620, reinstalls: 1920, netInstalls: 13500 },
+    { label: "Oct 17", android: 8910, ios: 5010, activeUsers: 36100, uninstalls: 1690, reinstalls: 2040, netInstalls: 14270 },
+    { label: "Oct 25", android: 9320, ios: 5190, activeUsers: 37900, uninstalls: 1740, reinstalls: 2110, netInstalls: 14880 },
+    { label: "Nov 2", android: 9640, ios: 5410, activeUsers: 39200, uninstalls: 1760, reinstalls: 2180, netInstalls: 15470 },
+    { label: "Nov 10", android: 9980, ios: 5620, activeUsers: 40500, uninstalls: 1800, reinstalls: 2240, netInstalls: 16040 },
+    { label: "Nov 18", android: 10290, ios: 5790, activeUsers: 41900, uninstalls: 1840, reinstalls: 2290, netInstalls: 16530 },
+    { label: "Nov 26", android: 10540, ios: 5930, activeUsers: 42800, uninstalls: 1860, reinstalls: 2320, netInstalls: 16930 },
+    { label: "Dec 4", android: 10720, ios: 6040, activeUsers: 43700, uninstalls: 1880, reinstalls: 2360, netInstalls: 17240 },
+    { label: "Dec 12", android: 10910, ios: 6180, activeUsers: 44800, uninstalls: 1910, reinstalls: 2410, netInstalls: 17590 },
+    { label: "Dec 20", android: 10680, ios: 6020, activeUsers: 45400, uninstalls: 1820, reinstalls: 2370, netInstalls: 17250 },
+    { label: "Dec 31", android: 10750, ios: 6090, activeUsers: 46200, uninstalls: 1840, reinstalls: 2400, netInstalls: 17400 },
   ],
   "1Y": [
-    { label: "Jan", android: 22400, ios: 12100, activeUsers: 28200 },
-    { label: "Feb", android: 26800, ios: 14600, activeUsers: 31400 },
-    { label: "Mar", android: 44200, ios: 25800, activeUsers: 48600 },
-    { label: "Apr", android: 38600, ios: 21900, activeUsers: 44200 },
-    { label: "May", android: 30400, ios: 17100, activeUsers: 38900 },
-    { label: "Jun", android: 34900, ios: 19600, activeUsers: 41800 },
-    { label: "Jul", android: 32100, ios: 18000, activeUsers: 40200 },
-    { label: "Aug", android: 33800, ios: 18900, activeUsers: 42600 },
-    { label: "Sep", android: 35600, ios: 19800, activeUsers: 44900 },
-    { label: "Oct", android: 37200, ios: 20700, activeUsers: 47200 },
-    { label: "Nov", android: 38900, ios: 21900, activeUsers: 49800 },
-    { label: "Dec", android: 40010, ios: 22990, activeUsers: 52400 },
+    { label: "Jan", android: 22400, ios: 12100, activeUsers: 28200, uninstalls: 4280, reinstalls: 4620, netInstalls: 34840 },
+    { label: "Feb", android: 26800, ios: 14600, activeUsers: 31400, uninstalls: 4860, reinstalls: 5410, netInstalls: 41950 },
+    { label: "Mar", android: 44200, ios: 25800, activeUsers: 48600, uninstalls: 7620, reinstalls: 9840, netInstalls: 72220 },
+    { label: "Apr", android: 38600, ios: 21900, activeUsers: 44200, uninstalls: 7140, reinstalls: 8420, netInstalls: 61780 },
+    { label: "May", android: 30400, ios: 17100, activeUsers: 38900, uninstalls: 5980, reinstalls: 6410, netInstalls: 47930 },
+    { label: "Jun", android: 34900, ios: 19600, activeUsers: 41800, uninstalls: 6340, reinstalls: 7120, netInstalls: 55280 },
+    { label: "Jul", android: 32100, ios: 18000, activeUsers: 40200, uninstalls: 6120, reinstalls: 6580, netInstalls: 50560 },
+    { label: "Aug", android: 33800, ios: 18900, activeUsers: 42600, uninstalls: 6280, reinstalls: 6890, netInstalls: 53310 },
+    { label: "Sep", android: 35600, ios: 19800, activeUsers: 44900, uninstalls: 6410, reinstalls: 7040, netInstalls: 56030 },
+    { label: "Oct", android: 37200, ios: 20700, activeUsers: 47200, uninstalls: 6520, reinstalls: 7210, netInstalls: 58590 },
+    { label: "Nov", android: 38900, ios: 21900, activeUsers: 49800, uninstalls: 6640, reinstalls: 7290, netInstalls: 61450 },
+    { label: "Dec", android: 40010, ios: 22990, activeUsers: 52400, uninstalls: 6710, reinstalls: 7370, netInstalls: 63660 },
   ],
 };
 
@@ -478,6 +715,8 @@ export const TOP_REGIONS: RegionItem[] = [
     downloads: 226905,
     androidDownloads: 158833,
     iosDownloads: 68072,
+    activeDevices: 148240,
+    uninstallRate: "10.8%",
     share: 35,
     growth: "+28.4%",
     primaryLang: "UR",
@@ -490,6 +729,8 @@ export const TOP_REGIONS: RegionItem[] = [
     downloads: 97245,
     androidDownloads: 48622,
     iosDownloads: 48623,
+    activeDevices: 63210,
+    uninstallRate: "11.2%",
     share: 15,
     growth: "+24.1%",
     primaryLang: "EN",
@@ -502,6 +743,8 @@ export const TOP_REGIONS: RegionItem[] = [
     downloads: 84279,
     androidDownloads: 45511,
     iosDownloads: 38768,
+    activeDevices: 55620,
+    uninstallRate: "9.8%",
     share: 13,
     growth: "+19.7%",
     primaryLang: "AR",
@@ -514,6 +757,8 @@ export const TOP_REGIONS: RegionItem[] = [
     downloads: 64830,
     androidDownloads: 41491,
     iosDownloads: 23339,
+    activeDevices: 42140,
+    uninstallRate: "10.4%",
     share: 10,
     growth: "+31.2%",
     primaryLang: "AR",
@@ -526,6 +771,8 @@ export const TOP_REGIONS: RegionItem[] = [
     downloads: 58347,
     androidDownloads: 26256,
     iosDownloads: 32091,
+    activeDevices: 36760,
+    uninstallRate: "12.6%",
     share: 9,
     growth: "+21.5%",
     primaryLang: "EN",
@@ -538,6 +785,8 @@ export const TOP_REGIONS: RegionItem[] = [
     downloads: 38898,
     androidDownloads: 19449,
     iosDownloads: 19449,
+    activeDevices: 24510,
+    uninstallRate: "11.9%",
     share: 6,
     growth: "+18.9%",
     primaryLang: "EN",
@@ -550,6 +799,8 @@ export const TOP_REGIONS: RegionItem[] = [
     downloads: 45381,
     androidDownloads: 38574,
     iosDownloads: 6807,
+    activeDevices: 23600,
+    uninstallRate: "14.1%",
     share: 7,
     growth: "+26.3%",
     primaryLang: "UR",
@@ -562,11 +813,181 @@ export const TOP_REGIONS: RegionItem[] = [
     downloads: 32415,
     androidDownloads: 19449,
     iosDownloads: 12966,
+    activeDevices: 18760,
+    uninstallRate: "12.3%",
     share: 5,
     growth: "+15.4%",
     primaryLang: "EN",
     avgRating: 4.89,
   },
+];
+
+export const ACQUISITION_CHANNELS: AcquisitionChannel[] = [
+  {
+    id: "search",
+    name: "Store Search",
+    subtitle: "Google Play & App Store keywords",
+    share: 48,
+    installs: 311184,
+    androidInstalls: 202270,
+    iosInstalls: 108914,
+    conversionPct: 44.2,
+    trend: "+18%",
+    color: "#0B4B37",
+  },
+  {
+    id: "website",
+    name: "Direct & Website",
+    subtitle: "Hidayah-app-pages- landing CTA",
+    share: 19,
+    installs: 123177,
+    androidInstalls: 73906,
+    iosInstalls: 49271,
+    conversionPct: 52.8,
+    trend: "+31%",
+    color: "#C8A84E",
+  },
+  {
+    id: "whatsapp",
+    name: "WhatsApp & Family Shares",
+    subtitle: "Organic friend & community links",
+    share: 16,
+    installs: 103728,
+    androidInstalls: 68460,
+    iosInstalls: 35268,
+    conversionPct: 61.4,
+    trend: "+26%",
+    color: "#4C8B74",
+  },
+  {
+    id: "browse",
+    name: "Store Browse & Categories",
+    subtitle: "Lifestyle & Religion charts",
+    share: 11,
+    installs: 71313,
+    androidInstalls: 44214,
+    iosInstalls: 27099,
+    conversionPct: 29.6,
+    trend: "+12%",
+    color: "#89A996",
+  },
+  {
+    id: "masjid-qr",
+    name: "Masjid & Community QR",
+    subtitle: "Printed posters & local Imam shares",
+    share: 6,
+    installs: 38898,
+    androidInstalls: 26060,
+    iosInstalls: 12838,
+    conversionPct: 58.1,
+    trend: "+42%",
+    color: "#E5C56B",
+  },
+];
+
+export const RETENTION_COHORTS: RetentionCohort[] = [
+  { cohort: "Nov 24", cohortSize: 13840, d1: 86, d7: 74, d14: 69, d30: 64, d60: 58 },
+  { cohort: "Dec 01", cohortSize: 14620, d1: 87, d7: 75, d14: 70, d30: 66, d60: null },
+  { cohort: "Dec 08", cohortSize: 15290, d1: 88, d7: 76, d14: 72, d30: null, d60: null },
+  { cohort: "Dec 15", cohortSize: 16110, d1: 89, d7: 78, d14: 73, d30: null, d60: null },
+  { cohort: "Dec 22", cohortSize: 16840, d1: 90, d7: 79, d14: null, d30: null, d60: null },
+];
+
+export const LIVE_ACTIVITY_FEED: LiveActivityEvent[] = [
+  {
+    id: "ev-1",
+    type: "install",
+    title: "New first-time install",
+    detail: "Enabled Azan for all 5 prayers",
+    location: "Karachi, PK",
+    platform: "android",
+    version: "v2.4.1",
+    timeAgo: "2m ago",
+  },
+  {
+    id: "ev-2",
+    type: "rating",
+    title: "Rated 5 stars ★",
+    detail: "“Calmest Islamic app with zero ads”",
+    location: "Birmingham, GB",
+    platform: "ios",
+    version: "v2.4.1",
+    timeAgo: "6m ago",
+  },
+  {
+    id: "ev-3",
+    type: "install",
+    title: "New first-time install",
+    detail: "From Hidayah website link",
+    location: "Dubai, AE",
+    platform: "ios",
+    version: "v2.4.1",
+    timeAgo: "11m ago",
+  },
+  {
+    id: "ev-4",
+    type: "update",
+    title: "Updated to v2.4.1",
+    detail: "EAS OTA bundle applied cleanly",
+    location: "Lahore, PK",
+    platform: "android",
+    version: "v2.4.1",
+    timeAgo: "16m ago",
+  },
+  {
+    id: "ev-5",
+    type: "reinstall",
+    title: "Returning user reinstall",
+    detail: "New device setup · Urdu selected",
+    location: "Riyadh, SA",
+    platform: "android",
+    version: "v2.4.1",
+    timeAgo: "24m ago",
+  },
+  {
+    id: "ev-6",
+    type: "rating",
+    title: "Rated 5 stars ★",
+    detail: "“Tasbih counter & Qibla are spot on”",
+    location: "Toronto, CA",
+    platform: "ios",
+    version: "v2.4.1",
+    timeAgo: "31m ago",
+  },
+  {
+    id: "ev-7",
+    type: "install",
+    title: "New first-time install",
+    detail: "Via WhatsApp family share link",
+    location: "Houston, US",
+    platform: "android",
+    version: "v2.4.1",
+    timeAgo: "38m ago",
+  },
+  {
+    id: "ev-8",
+    type: "update",
+    title: "Updated to v2.4.1",
+    detail: "From v2.4.0 via App Store",
+    location: "London, GB",
+    platform: "ios",
+    version: "v2.4.1",
+    timeAgo: "45m ago",
+  },
+];
+
+export const FORM_FACTORS: FormFactorItem[] = [
+  { label: "Smartphones", share: 91, devices: 375684, avgSessionMin: 6.7 },
+  { label: "Tablets & iPads", share: 9, devices: 37156, avgSessionMin: 9.4 },
+];
+
+export const DEVICE_MODELS: DeviceModelItem[] = [
+  { model: "Samsung Galaxy A54 / A55", platform: "android", os: "Android 14–15", devices: 46200, share: 11.2, crashFree: "99.94%" },
+  { model: "iPhone 15 / 16 Series", platform: "ios", os: "iOS 18", devices: 44800, share: 10.9, crashFree: "99.98%" },
+  { model: "iPhone 13 / 14 Series", platform: "ios", os: "iOS 17–18", devices: 39400, share: 9.5, crashFree: "99.96%" },
+  { model: "Redmi Note 12 / 13", platform: "android", os: "Android 13–14", devices: 34100, share: 8.3, crashFree: "99.90%" },
+  { model: "Samsung Galaxy S23 / S24", platform: "android", os: "Android 14–15", devices: 29800, share: 7.2, crashFree: "99.97%" },
+  { model: "Infinix / Tecno Series", platform: "android", os: "Android 12–14", devices: 24900, share: 6.0, crashFree: "99.87%" },
 ];
 
 export const FEATURE_USAGE: FeatureUsageItem[] = [

@@ -5,22 +5,27 @@ import {
   Activity,
   ArrowLeft,
   ArrowUpRight,
-  Bell,
   Check,
   CheckCircle2,
+  Clock,
   Download,
   Globe2,
+  Layers,
   LayoutDashboard,
   Menu,
   MessageSquare,
+  RefreshCw,
   Rocket,
   Search,
   Send,
   ShieldCheck,
   Smartphone,
   Star,
+  TabletSmartphone,
   ThumbsUp,
+  TrendingDown,
   TrendingUp,
+  UserMinus,
   Users,
   X,
 } from "lucide-react";
@@ -30,22 +35,30 @@ import { useMemo, useState } from "react";
 import { SOFT_SPRING, STANDARD_EASE } from "@/components/MotionPrimitives";
 import { withBasePath } from "@/lib/basePath";
 import {
+  AcquisitionChannelsChart,
   DownloadsAreaChart,
+  InstallsVsUninstallsChart,
   LanguageDonutChart,
   PrayerActivityBars,
   RatingDistributionBars,
+  RetentionCohortGrid,
 } from "./DashboardCharts";
 import {
+  ACQUISITION_CHANNELS,
   APP_RELEASES,
+  DEVICE_MODELS,
   DOWNLOAD_SERIES,
   FEATURE_USAGE,
+  FORM_FACTORS,
   INITIAL_FEEDBACK,
   INITIAL_REVIEWS,
   KPI_DATA,
   LANGUAGE_BREAKDOWN,
+  LIVE_ACTIVITY_FEED,
   PRAYER_PEAKS,
   QUICK_REPLY_TEMPLATES,
   RATING_DISTRIBUTION,
+  RETENTION_COHORTS,
   STORE_FUNNEL,
   TOP_REGIONS,
   formatCompactNumber,
@@ -130,8 +143,11 @@ export function DashboardClient() {
   const [activeTab, setActiveTab] = useState<DashboardTab>("overview");
   const [timeRange, setTimeRange] = useState<TimeRange>("30D");
   const [platformFilter, setPlatformFilter] = useState<PlatformFilter>("all");
-  const [chartMetric, setChartMetric] = useState<"downloads" | "active">(
-    "downloads"
+  const [chartMetric, setChartMetric] = useState<
+    "downloads" | "lifecycle" | "active"
+  >("downloads");
+  const [pulseFilter, setPulseFilter] = useState<"all" | "installs" | "ratings">(
+    "all"
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [globalSearch, setGlobalSearch] = useState("");
@@ -178,7 +194,7 @@ export function DashboardClient() {
     badge?: string;
   }[] = [
     { id: "overview", label: "Overview", icon: LayoutDashboard },
-    { id: "downloads", label: "Downloads & Growth", icon: Download },
+    { id: "downloads", label: "Installs & Growth", icon: Download },
     {
       id: "reviews",
       label: "Ratings & Reviews",
@@ -294,6 +310,21 @@ export function DashboardClient() {
 
   const repliedCount = reviews.filter((r) => Boolean(r.reply)).length;
   const replyRate = Math.round((repliedCount / Math.max(reviews.length, 1)) * 100);
+
+  const filteredPulseEvents = useMemo(() => {
+    return LIVE_ACTIVITY_FEED.filter((ev) => {
+      if (platformFilter !== "all" && ev.platform !== platformFilter) {
+        return false;
+      }
+      if (pulseFilter === "installs") {
+        return ev.type !== "rating";
+      }
+      if (pulseFilter === "ratings") {
+        return ev.type === "rating";
+      }
+      return true;
+    });
+  }, [platformFilter, pulseFilter]);
 
   const renderSidebarContent = (isMobile = false) => (
     <div className="flex h-full flex-col justify-between p-4">
@@ -412,7 +443,10 @@ export function DashboardClient() {
             <p className="truncate text-[13px] font-bold text-white">
               Hidayah Pro v2.4.1
             </p>
-            <p className="text-[11px] text-[#E5C56B]">
+            <p className="text-[11px] text-[#E5C56B] tabular-nums">
+              648.3K Installs · 4.94 ★
+            </p>
+            <p className="text-[10.5px] text-white/70">
               Play 5.0 ★ · iOS 4.86 ★
             </p>
           </div>
@@ -660,15 +694,26 @@ export function DashboardClient() {
                       </div>
 
                       <div className="flex flex-col items-start gap-3 xl:items-end">
-                        <div className="flex flex-wrap items-center gap-4 text-[13px] text-white/85 tabular-nums">
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-white/85 tabular-nums">
                           <span>
-                            All-time Installs:{" "}
-                            <strong className="text-white">648.3K</strong>
+                            Total Installs:{" "}
+                            <strong className="text-white">
+                              {formatCompactNumber(kpi.allTimeInstalls)}
+                            </strong>
                           </span>
                           <span className="text-white/30">·</span>
                           <span>
-                            Play Rating:{" "}
-                            <strong className="text-[#F3DC8E]">5.0 ★</strong>
+                            Active Devices:{" "}
+                            <strong className="text-white">
+                              {formatCompactNumber(kpi.activeDeviceInstalls)}
+                            </strong>
+                          </span>
+                          <span className="text-white/30">·</span>
+                          <span>
+                            Rating:{" "}
+                            <strong className="text-[#F3DC8E]">
+                              {kpi.avgRating.toFixed(2)} ★
+                            </strong>
                           </span>
                           <span className="text-white/30">·</span>
                           <span>
@@ -683,7 +728,7 @@ export function DashboardClient() {
                     </div>
                   </section>
 
-                  {/* 4 KPI Cards Row */}
+                  {/* 4 Primary KPI Cards */}
                   <section
                     aria-label="Key app metrics"
                     className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
@@ -691,23 +736,89 @@ export function DashboardClient() {
                     <article className="flex flex-col justify-between rounded-[20px] border border-[#C9D9CB] bg-[#DFE9E0] p-6 shadow-[0_6px_22px_rgba(11,75,55,0.05)]">
                       <div className="flex items-start justify-between">
                         <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#355146]">
-                          Total Downloads ({timeRange})
+                          Total Installs (All-Time)
                         </span>
                         <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/70 text-[#0B4B37]">
                           <Download className="h-[18px] w-[18px]" />
                         </span>
                       </div>
-                      <div className="mt-6">
+                      <div className="mt-5">
                         <p className="text-[34px] font-extrabold leading-none tracking-tight text-[#0B4B37] tabular-nums">
-                          {formatCompactNumber(kpi.totalDownloads)}
+                          {formatCompactNumber(kpi.allTimeInstalls)}
                         </p>
-                        <div className="mt-2.5 flex items-center gap-2 text-[12px]">
-                          <span className="inline-flex items-center gap-0.5 rounded-full bg-[#0B4B37] px-2 py-0.5 font-bold text-white tabular-nums">
-                            <TrendingUp className="h-3 w-3" />
-                            {kpi.downloadsDelta}
+                        <div className="mt-3">
+                          <div className="flex h-2 w-full overflow-hidden rounded-full bg-white/75">
+                            <div
+                              className="h-full bg-[#0B4B37]"
+                              style={{
+                                width: `${platformFilter === "ios" ? 0 : platformFilter === "android" ? 100 : 64}%`,
+                              }}
+                            />
+                            <div
+                              className="h-full bg-[#C8A84E]"
+                              style={{
+                                width: `${platformFilter === "android" ? 0 : platformFilter === "ios" ? 100 : 36}%`,
+                              }}
+                            />
+                          </div>
+                          <div className="mt-1.5 flex items-center justify-between text-[11px] font-semibold text-[#355146] tabular-nums">
+                            <span>
+                              {platformFilter === "ios"
+                                ? "App Store only"
+                                : platformFilter === "android"
+                                  ? "Google Play only"
+                                  : "64% Play · 36% iOS"}
+                            </span>
+                            <span>{kpi.downloadsDelta}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </article>
+
+                    <article className="flex flex-col justify-between rounded-[20px] border border-[#EAE6DB] bg-white p-6 shadow-[0_6px_22px_rgba(11,75,55,0.05)]">
+                      <div className="flex items-start justify-between">
+                        <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#5F6A64]">
+                          Active Device Installs
+                        </span>
+                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#DFE9E0] text-[#0B4B37]">
+                          <Smartphone className="h-[18px] w-[18px]" />
+                        </span>
+                      </div>
+                      <div className="mt-5">
+                        <p className="text-[34px] font-extrabold leading-none tracking-tight text-[#0B4B37] tabular-nums">
+                          {formatCompactNumber(kpi.activeDeviceInstalls)}
+                        </p>
+                        <div className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-[#5F6A64] tabular-nums">
+                          <span className="rounded-full bg-[#DFE9E0] px-2 py-0.5 font-bold text-[#0B4B37]">
+                            {kpi.activeInstallRate}% kept
                           </span>
-                          <span className="text-[#45544E]">
-                            {kpi.newInstallGrowth}
+                          <span>
+                            MAU: {formatCompactNumber(kpi.mau)}
+                          </span>
+                        </div>
+                      </div>
+                    </article>
+
+                    <article className="flex flex-col justify-between rounded-[20px] border border-[#E5CE7E] bg-[#F3DC8E] p-6 shadow-[0_6px_22px_rgba(11,75,55,0.05)]">
+                      <div className="flex items-start justify-between">
+                        <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#4C3E14]">
+                          Net Installs ({timeRange})
+                        </span>
+                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/60 text-[#0B4B37]">
+                          <TrendingUp className="h-[18px] w-[18px]" />
+                        </span>
+                      </div>
+                      <div className="mt-5">
+                        <p className="text-[34px] font-extrabold leading-none tracking-tight text-[#0B4B37] tabular-nums">
+                          +{formatCompactNumber(kpi.netInstalls)}
+                        </p>
+                        <div className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] font-medium text-[#4C3E14] tabular-nums">
+                          <span>
+                            New: {formatCompactNumber(kpi.firstTimeInstalls)}
+                          </span>
+                          <span>·</span>
+                          <span>
+                            Lost: {formatCompactNumber(kpi.uninstalls)}
                           </span>
                         </div>
                       </div>
@@ -722,65 +833,104 @@ export function DashboardClient() {
                           <Star className="h-[18px] w-[18px] fill-[#C8A84E]" />
                         </span>
                       </div>
-                      <div className="mt-6">
+                      <div className="mt-5">
                         <p className="text-[34px] font-extrabold leading-none tracking-tight text-[#0B4B37] tabular-nums">
                           {kpi.avgRating.toFixed(2)}{" "}
                           <span className="text-[22px] text-[#C8A84E]">★</span>
                         </p>
                         <div className="mt-2.5 flex items-center gap-2 text-[12px] text-[#5F6A64] tabular-nums">
                           <span className="font-semibold text-[#0B4B37]">
-                            {kpi.totalReviews.toLocaleString("en-US")} reviews
+                            42,680 ratings
                           </span>
-                          <span>· 94% five-star</span>
+                          <span>· {ratingBuckets[0]?.percentage ?? 94}% 5-star</span>
                         </div>
                       </div>
                     </article>
+                  </section>
 
-                    <article className="flex flex-col justify-between rounded-[20px] border border-[#E5CE7E] bg-[#F3DC8E] p-6 shadow-[0_6px_22px_rgba(11,75,55,0.05)]">
-                      <div className="flex items-start justify-between">
-                        <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#4C3E14]">
-                          Daily Active Users
-                        </span>
-                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/60 text-[#0B4B37]">
-                          <Users className="h-[18px] w-[18px]" />
-                        </span>
+                  {/* Install Lifecycle Breakdown Strip (6 compact cards) */}
+                  <section
+                    aria-label="Install lifecycle metrics"
+                    className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6"
+                  >
+                    <div className="rounded-2xl border border-[#EAE6DB] bg-white p-4 shadow-[0_4px_14px_rgba(11,75,55,0.03)]">
+                      <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.06em] text-[#5F6A64]">
+                        <span>First-Time</span>
+                        <Download className="h-3.5 w-3.5 text-[#0B4B37]" />
                       </div>
-                      <div className="mt-6">
-                        <p className="text-[34px] font-extrabold leading-none tracking-tight text-[#0B4B37] tabular-nums">
-                          {formatCompactNumber(kpi.dau)}
-                        </p>
-                        <div className="mt-2.5 flex items-center gap-2 text-[12px]">
-                          <span className="inline-flex items-center gap-0.5 rounded-full bg-[#0B4B37] px-2 py-0.5 font-bold text-[#F3DC8E] tabular-nums">
-                            {kpi.dauDelta}
-                          </span>
-                          <span className="text-[#4C3E14] tabular-nums">
-                            D30 retention: {kpi.retentionD30}%
-                          </span>
-                        </div>
-                      </div>
-                    </article>
+                      <p className="mt-2 text-[22px] font-extrabold text-[#0B4B37] tabular-nums">
+                        {formatCompactNumber(kpi.firstTimeInstalls)}
+                      </p>
+                      <p className="mt-0.5 text-[11px] font-semibold text-[#0B4B37] tabular-nums">
+                        {kpi.downloadsDelta} vs prior
+                      </p>
+                    </div>
 
-                    <article className="flex flex-col justify-between rounded-[20px] border border-[#EAE6DB] bg-white p-6 shadow-[0_6px_22px_rgba(11,75,55,0.05)]">
-                      <div className="flex items-start justify-between">
-                        <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#5F6A64]">
-                          Azan &amp; Worship Sessions
-                        </span>
-                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#DFE9E0] text-[#0B4B37]">
-                          <Bell className="h-[18px] w-[18px]" />
-                        </span>
+                    <div className="rounded-2xl border border-[#EAE6DB] bg-white p-4 shadow-[0_4px_14px_rgba(11,75,55,0.03)]">
+                      <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.06em] text-[#5F6A64]">
+                        <span>Reinstalls</span>
+                        <RefreshCw className="h-3.5 w-3.5 text-[#4C8B74]" />
                       </div>
-                      <div className="mt-6">
-                        <p className="text-[34px] font-extrabold leading-none tracking-tight text-[#0B4B37] tabular-nums">
-                          {formatCompactNumber(kpi.azanSessions)}
-                        </p>
-                        <div className="mt-2.5 flex items-center gap-2 text-[12px] text-[#5F6A64] tabular-nums">
-                          <span className="font-semibold text-[#0B4B37]">
-                            {kpi.sessionsPerUser} sessions/user
-                          </span>
-                          <span>· daily avg</span>
-                        </div>
+                      <p className="mt-2 text-[22px] font-extrabold text-[#0B4B37] tabular-nums">
+                        {formatCompactNumber(kpi.reinstalls)}
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-[#5F6A64]">
+                        Returning users
+                      </p>
+                    </div>
+
+                    <div className="rounded-2xl border border-[#EAE6DB] bg-white p-4 shadow-[0_4px_14px_rgba(11,75,55,0.03)]">
+                      <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.06em] text-[#5F6A64]">
+                        <span>App Updates</span>
+                        <Layers className="h-3.5 w-3.5 text-[#C8A84E]" />
                       </div>
-                    </article>
+                      <p className="mt-2 text-[22px] font-extrabold text-[#0B4B37] tabular-nums">
+                        {formatCompactNumber(kpi.appUpdates)}
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-[#5F6A64]">
+                        v2.4.1 rollout
+                      </p>
+                    </div>
+
+                    <div className="rounded-2xl border border-[#EAE6DB] bg-white p-4 shadow-[0_4px_14px_rgba(11,75,55,0.03)]">
+                      <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.06em] text-[#5F6A64]">
+                        <span>Uninstalls</span>
+                        <UserMinus className="h-3.5 w-3.5 text-[#C86D51]" />
+                      </div>
+                      <p className="mt-2 text-[22px] font-extrabold text-[#9E4A32] tabular-nums">
+                        {formatCompactNumber(kpi.uninstalls)}
+                      </p>
+                      <p className="mt-0.5 flex items-center gap-1 text-[11px] font-semibold text-[#0B4B37] tabular-nums">
+                        <TrendingDown className="h-3 w-3" />
+                        {kpi.uninstallDelta} lower
+                      </p>
+                    </div>
+
+                    <div className="rounded-2xl border border-[#EAE6DB] bg-white p-4 shadow-[0_4px_14px_rgba(11,75,55,0.03)]">
+                      <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.06em] text-[#5F6A64]">
+                        <span>Conversion</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 text-[#0B4B37]" />
+                      </div>
+                      <p className="mt-2 text-[22px] font-extrabold text-[#0B4B37] tabular-nums">
+                        {kpi.conversionRate}%
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-[#5F6A64]">
+                        Views → installs
+                      </p>
+                    </div>
+
+                    <div className="rounded-2xl border border-[#EAE6DB] bg-white p-4 shadow-[0_4px_14px_rgba(11,75,55,0.03)]">
+                      <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.06em] text-[#5F6A64]">
+                        <span>Daily Active</span>
+                        <Users className="h-3.5 w-3.5 text-[#0B4B37]" />
+                      </div>
+                      <p className="mt-2 text-[22px] font-extrabold text-[#0B4B37] tabular-nums">
+                        {formatCompactNumber(kpi.dau)}
+                      </p>
+                      <p className="mt-0.5 text-[11px] font-semibold text-[#0B4B37] tabular-nums">
+                        {kpi.dauDelta} · D30 {kpi.retentionD30}%
+                      </p>
+                    </div>
                   </section>
 
                   {/* 12-Col Analytics Row */}
@@ -790,47 +940,56 @@ export function DashboardClient() {
                         <div>
                           <h3 className="text-[16px] font-extrabold text-[#0B4B37]">
                             {chartMetric === "downloads"
-                              ? "Downloads Trend"
-                              : "Active Users Trend"}
+                              ? "Installs Trend"
+                              : chartMetric === "lifecycle"
+                                ? "New Installs vs Uninstalls & Net Growth"
+                                : "Active Users Trend"}
                           </h3>
                           <p className="text-[12.5px] text-[#5F6A64]">
                             {chartMetric === "downloads"
                               ? "Google Play vs App Store installs over the selected window"
-                              : "Daily returning worshippers opening Hidayah Pro"}
+                              : chartMetric === "lifecycle"
+                                ? "Compare new installs, returning reinstalls, uninstalls, and net growth"
+                                : "Daily returning worshippers opening Hidayah Pro"}
                           </p>
                         </div>
 
-                        <div className="inline-flex rounded-full border border-[#EAE3D2] bg-[#F8F3E8] p-1">
-                          <button
-                            type="button"
-                            onClick={() => setChartMetric("downloads")}
-                            className={`rounded-full px-3 py-1 text-[11.5px] font-semibold transition-colors cursor-pointer ${
-                              chartMetric === "downloads"
-                                ? "bg-[#0B4B37] text-white"
-                                : "text-[#4A5650] hover:text-[#0B4B37]"
-                            }`}
-                          >
-                            Downloads
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setChartMetric("active")}
-                            className={`rounded-full px-3 py-1 text-[11.5px] font-semibold transition-colors cursor-pointer ${
-                              chartMetric === "active"
-                                ? "bg-[#0B4B37] text-white"
-                                : "text-[#4A5650] hover:text-[#0B4B37]"
-                            }`}
-                          >
-                            Active Users
-                          </button>
+                        <div className="inline-flex flex-wrap rounded-full border border-[#EAE3D2] bg-[#F8F3E8] p-1">
+                          {(
+                            [
+                              { id: "downloads", label: "Installs" },
+                              { id: "lifecycle", label: "Net vs Uninstalls" },
+                              { id: "active", label: "Active Users" },
+                            ] as const
+                          ).map((mode) => (
+                            <button
+                              key={mode.id}
+                              type="button"
+                              onClick={() => setChartMetric(mode.id)}
+                              className={`rounded-full px-3 py-1 text-[11.5px] font-semibold transition-colors cursor-pointer ${
+                                chartMetric === mode.id
+                                  ? "bg-[#0B4B37] text-white"
+                                  : "text-[#4A5650] hover:text-[#0B4B37]"
+                              }`}
+                            >
+                              {mode.label}
+                            </button>
+                          ))}
                         </div>
                       </div>
 
-                      <DownloadsAreaChart
-                        data={chartData}
-                        platformFilter={platformFilter}
-                        metricMode={chartMetric}
-                      />
+                      {chartMetric === "lifecycle" ? (
+                        <InstallsVsUninstallsChart
+                          data={chartData}
+                          platformFilter={platformFilter}
+                        />
+                      ) : (
+                        <DownloadsAreaChart
+                          data={chartData}
+                          platformFilter={platformFilter}
+                          metricMode={chartMetric}
+                        />
+                      )}
                     </div>
 
                     <div className="flex flex-col justify-between rounded-[22px] border border-[#EAE6DB] bg-white p-6 shadow-[0_6px_22px_rgba(11,75,55,0.05)] lg:col-span-4">
@@ -875,7 +1034,7 @@ export function DashboardClient() {
                           <p className="mt-1 text-[20px] font-extrabold text-[#0B4B37] tabular-nums">
                             {kpi.googlePlayRating.toFixed(1)} ★
                           </p>
-                          <p className="text-[11px] text-[#45544E]">63% share</p>
+                          <p className="text-[11px] text-[#45544E]">64% share</p>
                         </div>
                         <div className="rounded-xl bg-[#F2E5BA]/80 p-3">
                           <p className="text-[10.5px] font-bold uppercase tracking-wide text-[#5C4914]">
@@ -884,23 +1043,48 @@ export function DashboardClient() {
                           <p className="mt-1 text-[20px] font-extrabold text-[#0B4B37] tabular-nums">
                             {kpi.appStoreRating.toFixed(2)} ★
                           </p>
-                          <p className="text-[11px] text-[#5C4914]">37% share</p>
+                          <p className="text-[11px] text-[#5C4914]">36% share</p>
                         </div>
                       </div>
                     </div>
                   </section>
 
-                  {/* 12-Col Insights Row */}
+                  {/* 12-Col Acquisition, Languages & Live Pulse Row */}
                   <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+                    {/* Acquisition Channels */}
+                    <div className="rounded-[22px] border border-[#EAE6DB] bg-white p-6 shadow-[0_6px_22px_rgba(11,75,55,0.05)] lg:col-span-4">
+                      <div className="mb-4 flex items-center justify-between">
+                        <div>
+                          <h3 className="text-[16px] font-extrabold text-[#0B4B37]">
+                            Install Acquisition Channels
+                          </h3>
+                          <p className="text-[12px] text-[#5F6A64]">
+                            Where your 648.3K installs come from
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setActiveTab("downloads")}
+                          className="text-[11.5px] font-semibold text-[#0B4B37] hover:underline cursor-pointer"
+                        >
+                          Details →
+                        </button>
+                      </div>
+                      <AcquisitionChannelsChart
+                        channels={ACQUISITION_CHANNELS}
+                        platformFilter={platformFilter}
+                      />
+                    </div>
+
                     {/* Languages & Top Regions */}
-                    <div className="rounded-[22px] border border-[#EAE6DB] bg-white p-6 shadow-[0_6px_22px_rgba(11,75,55,0.05)] lg:col-span-5">
+                    <div className="rounded-[22px] border border-[#EAE6DB] bg-white p-6 shadow-[0_6px_22px_rgba(11,75,55,0.05)] lg:col-span-4">
                       <div className="mb-4 flex items-center justify-between">
                         <div>
                           <h3 className="text-[16px] font-extrabold text-[#0B4B37]">
                             App Languages
                           </h3>
                           <p className="text-[12px] text-[#5F6A64]">
-                            EN · UR · AR · PS active preference split
+                            EN · UR · AR · PS preference split
                           </p>
                         </div>
                         <Globe2 className="h-5 w-5 text-[#0B4B37]" />
@@ -948,24 +1132,132 @@ export function DashboardClient() {
                       </div>
                     </div>
 
+                    {/* Live Install & Rating Feed */}
+                    <div className="rounded-[22px] border border-[#EAE6DB] bg-white p-6 shadow-[0_6px_22px_rgba(11,75,55,0.05)] lg:col-span-4">
+                      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <span className="relative flex h-2.5 w-2.5">
+                              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#4C8B74] opacity-75" />
+                              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#0B4B37]" />
+                            </span>
+                            <h3 className="text-[16px] font-extrabold text-[#0B4B37]">
+                              Live Activity Pulse
+                            </h3>
+                          </div>
+                          <p className="text-[11.5px] text-[#5F6A64]">
+                            Simulated installs, updates &amp; ratings stream
+                          </p>
+                        </div>
+
+                        <div className="inline-flex rounded-full bg-[#F8F3E8] p-0.5 text-[11px] font-semibold">
+                          {(["all", "installs", "ratings"] as const).map(
+                            (tab) => (
+                              <button
+                                key={tab}
+                                type="button"
+                                onClick={() => setPulseFilter(tab)}
+                                className={`rounded-full px-2.5 py-1 capitalize transition-colors cursor-pointer ${
+                                  pulseFilter === tab
+                                    ? "bg-[#0B4B37] text-white"
+                                    : "text-[#4A5650] hover:text-[#0B4B37]"
+                                }`}
+                              >
+                                {tab}
+                              </button>
+                            )
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="space-y-2.5">
+                        {filteredPulseEvents.slice(0, 5).map((ev) => {
+                          const iconWrap =
+                            ev.type === "rating"
+                              ? "bg-[#F3DC8E] text-[#0B4B37]"
+                              : ev.type === "update"
+                                ? "bg-[#F2E5BA] text-[#5C4914]"
+                                : ev.type === "reinstall"
+                                  ? "bg-[#EAE6DB] text-[#0B4B37]"
+                                  : "bg-[#DFE9E0] text-[#0B4B37]";
+                          return (
+                            <div
+                              key={ev.id}
+                              className="flex items-start gap-3 rounded-2xl border border-[#EAE6DB] bg-[#FDFBF6] p-3"
+                            >
+                              <span
+                                className={`mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${iconWrap}`}
+                              >
+                                {ev.type === "rating" ? (
+                                  <Star className="h-4 w-4 fill-[#C8A84E] text-[#0B4B37]" />
+                                ) : ev.type === "update" ? (
+                                  <Layers className="h-4 w-4" />
+                                ) : ev.type === "reinstall" ? (
+                                  <RefreshCw className="h-4 w-4" />
+                                ) : (
+                                  <Download className="h-4 w-4" />
+                                )}
+                              </span>
+                              <div className="min-w-0 flex-1">
+                                <div className="flex items-center justify-between gap-2">
+                                  <p className="truncate text-[12.5px] font-bold text-[#0B4B37]">
+                                    {ev.title}
+                                  </p>
+                                  <span className="shrink-0 text-[10.5px] text-[#7A847E] tabular-nums">
+                                    {ev.timeAgo}
+                                  </span>
+                                </div>
+                                <p className="truncate text-[11.5px] text-[#45544E]">
+                                  {ev.detail}
+                                </p>
+                                <div className="mt-1.5 flex items-center justify-between gap-2 text-[10.5px] text-[#5F6A64]">
+                                  <span>
+                                    {ev.location} · {ev.version}
+                                  </span>
+                                  <span className="font-semibold text-[#0B4B37]">
+                                    {ev.platform === "android"
+                                      ? "Play"
+                                      : "iOS"}
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                          );
+                        })}
+                        {filteredPulseEvents.length === 0 && (
+                          <p className="rounded-xl bg-[#F8F3E8] p-4 text-center text-[12px] text-[#5F6A64]">
+                            No recent events for this filter.
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </section>
+
+                  {/* 12-Col Bottom Row: Top Features & Latest Reviews */}
+                  <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
                     {/* Top Features */}
-                    <div className="rounded-[22px] border border-[#EAE6DB] bg-white p-6 shadow-[0_6px_22px_rgba(11,75,55,0.05)] lg:col-span-3">
+                    <div className="rounded-[22px] border border-[#EAE6DB] bg-white p-6 shadow-[0_6px_22px_rgba(11,75,55,0.05)] lg:col-span-6">
                       <div className="mb-4 flex items-center justify-between">
-                        <h3 className="text-[16px] font-extrabold text-[#0B4B37]">
-                          Top Features
-                        </h3>
+                        <div>
+                          <h3 className="text-[16px] font-extrabold text-[#0B4B37]">
+                            Top App Features
+                          </h3>
+                          <p className="text-[12px] text-[#5F6A64]">
+                            Adoption rate across active installed devices
+                          </p>
+                        </div>
                         <button
                           type="button"
                           onClick={() => setActiveTab("engagement")}
-                          className="text-[11.5px] font-semibold text-[#0B4B37] hover:underline cursor-pointer"
+                          className="text-[12px] font-semibold text-[#0B4B37] underline underline-offset-2 hover:opacity-75 cursor-pointer"
                         >
-                          See all →
+                          See all 9 →
                         </button>
                       </div>
-                      <div className="space-y-3.5">
+                      <div className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
                         {FEATURE_USAGE.slice(0, 6).map((feat) => (
                           <div key={feat.name}>
-                            <div className="flex items-center justify-between text-[12px]">
+                            <div className="flex items-center justify-between text-[12.5px]">
                               <span className="truncate font-semibold text-[#0B4B37]">
                                 {feat.name}
                               </span>
@@ -982,7 +1274,7 @@ export function DashboardClient() {
                             <p className="mt-1 flex items-center justify-between text-[10.5px] text-[#5F6A64] tabular-nums">
                               <span>
                                 {formatCompactNumber(feat.dailySessions)}{" "}
-                                daily
+                                daily sessions
                               </span>
                               <span className="font-semibold text-[#0B4B37]">
                                 {feat.trend}
@@ -994,11 +1286,16 @@ export function DashboardClient() {
                     </div>
 
                     {/* Latest Reviews Preview */}
-                    <div className="rounded-[22px] border border-[#EAE6DB] bg-white p-6 shadow-[0_6px_22px_rgba(11,75,55,0.05)] lg:col-span-4">
+                    <div className="rounded-[22px] border border-[#EAE6DB] bg-white p-6 shadow-[0_6px_22px_rgba(11,75,55,0.05)] lg:col-span-6">
                       <div className="mb-4 flex items-center justify-between">
-                        <h3 className="text-[16px] font-extrabold text-[#0B4B37]">
-                          Latest Reviews
-                        </h3>
+                        <div>
+                          <h3 className="text-[16px] font-extrabold text-[#0B4B37]">
+                            Latest Verified Reviews
+                          </h3>
+                          <p className="text-[12px] text-[#5F6A64]">
+                            Recent ratings from Google Play &amp; App Store
+                          </p>
+                        </div>
                         <button
                           type="button"
                           onClick={() => setActiveTab("reviews")}
@@ -1047,9 +1344,79 @@ export function DashboardClient() {
                 </>
               )}
 
-              {/* ===================== DOWNLOADS & GROWTH ===================== */}
+              {/* ===================== INSTALLS & GROWTH ===================== */}
               {activeTab === "downloads" && (
                 <>
+                  {/* 6-Metric Install Lifecycle Row */}
+                  <section className="grid grid-cols-2 gap-3.5 md:grid-cols-3 xl:grid-cols-6">
+                    <div className="rounded-[18px] border border-[#C9D9CB] bg-[#DFE9E0] p-4">
+                      <p className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#355146]">
+                        Total Installs
+                      </p>
+                      <p className="mt-2 text-[24px] font-extrabold text-[#0B4B37] tabular-nums">
+                        {formatCompactNumber(kpi.allTimeInstalls)}
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-[#355146]">
+                        Cumulative lifetime
+                      </p>
+                    </div>
+                    <div className="rounded-[18px] border border-[#EAE6DB] bg-white p-4">
+                      <p className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#5F6A64]">
+                        Active Devices
+                      </p>
+                      <p className="mt-2 text-[24px] font-extrabold text-[#0B4B37] tabular-nums">
+                        {formatCompactNumber(kpi.activeDeviceInstalls)}
+                      </p>
+                      <p className="mt-0.5 text-[11px] font-semibold text-[#0B4B37]">
+                        {kpi.activeInstallRate}% still installed
+                      </p>
+                    </div>
+                    <div className="rounded-[18px] border border-[#EAE6DB] bg-white p-4">
+                      <p className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#5F6A64]">
+                        New Installs ({timeRange})
+                      </p>
+                      <p className="mt-2 text-[24px] font-extrabold text-[#0B4B37] tabular-nums">
+                        {formatCompactNumber(kpi.firstTimeInstalls)}
+                      </p>
+                      <p className="mt-0.5 text-[11px] font-semibold text-[#0B4B37]">
+                        {kpi.downloadsDelta} growth
+                      </p>
+                    </div>
+                    <div className="rounded-[18px] border border-[#EAE6DB] bg-white p-4">
+                      <p className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#5F6A64]">
+                        Reinstalls
+                      </p>
+                      <p className="mt-2 text-[24px] font-extrabold text-[#0B4B37] tabular-nums">
+                        {formatCompactNumber(kpi.reinstalls)}
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-[#5F6A64]">
+                        Returning devices
+                      </p>
+                    </div>
+                    <div className="rounded-[18px] border border-[#EAE6DB] bg-white p-4">
+                      <p className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#5F6A64]">
+                        Uninstalls
+                      </p>
+                      <p className="mt-2 text-[24px] font-extrabold text-[#9E4A32] tabular-nums">
+                        {formatCompactNumber(kpi.uninstalls)}
+                      </p>
+                      <p className="mt-0.5 text-[11px] font-semibold text-[#0B4B37]">
+                        {kpi.uninstallDelta} vs prior
+                      </p>
+                    </div>
+                    <div className="rounded-[18px] border border-[#E5CE7E] bg-[#F3DC8E] p-4">
+                      <p className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#5C4914]">
+                        Net Growth
+                      </p>
+                      <p className="mt-2 text-[24px] font-extrabold text-[#0B4B37] tabular-nums">
+                        +{formatCompactNumber(kpi.netInstalls)}
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-[#5C4914]">
+                        {kpi.newInstallGrowth}
+                      </p>
+                    </div>
+                  </section>
+
                   {/* Store Comparison Cards */}
                   <section className="grid grid-cols-1 gap-5 md:grid-cols-2">
                     <article className="rounded-[22px] border border-[#C9D9CB] bg-[#DFE9E0] p-6 shadow-[0_6px_22px_rgba(11,75,55,0.05)]">
@@ -1066,37 +1433,58 @@ export function DashboardClient() {
                           5.0 ★
                         </span>
                       </div>
-                      <div className="mt-5 grid grid-cols-3 gap-3">
+                      <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
                         <div className="rounded-xl bg-white/75 p-3">
-                          <p className="text-[10.5px] text-[#45544E]">
-                            Installs ({timeRange})
+                          <p className="text-[10px] text-[#45544E]">
+                            Total Installs
                           </p>
-                          <p className="mt-1 text-[20px] font-extrabold text-[#0B4B37] tabular-nums">
+                          <p className="mt-1 text-[18px] font-extrabold text-[#0B4B37] tabular-nums">
                             {formatCompactNumber(
-                              KPI_DATA[timeRange].android.totalDownloads
+                              KPI_DATA[timeRange].android.allTimeInstalls
                             )}
                           </p>
                         </div>
                         <div className="rounded-xl bg-white/75 p-3">
-                          <p className="text-[10.5px] text-[#45544E]">
-                            Conversion
+                          <p className="text-[10px] text-[#45544E]">
+                            Active Devices
                           </p>
-                          <p className="mt-1 text-[20px] font-extrabold text-[#0B4B37] tabular-nums">
-                            {KPI_DATA[timeRange].android.conversionRate}%
+                          <p className="mt-1 text-[18px] font-extrabold text-[#0B4B37] tabular-nums">
+                            {formatCompactNumber(
+                              KPI_DATA[timeRange].android.activeDeviceInstalls
+                            )}
                           </p>
                         </div>
                         <div className="rounded-xl bg-white/75 p-3">
-                          <p className="text-[10.5px] text-[#45544E]">
-                            D30 Retain
+                          <p className="text-[10px] text-[#45544E]">
+                            Uninstalls ({timeRange})
                           </p>
-                          <p className="mt-1 text-[20px] font-extrabold text-[#0B4B37] tabular-nums">
-                            {KPI_DATA[timeRange].android.retentionD30}%
+                          <p className="mt-1 text-[18px] font-extrabold text-[#9E4A32] tabular-nums">
+                            {formatCompactNumber(
+                              KPI_DATA[timeRange].android.uninstalls
+                            )}
+                          </p>
+                        </div>
+                        <div className="rounded-xl bg-white/75 p-3">
+                          <p className="text-[10px] text-[#45544E]">
+                            Net ({timeRange})
+                          </p>
+                          <p className="mt-1 text-[18px] font-extrabold text-[#0B4B37] tabular-nums">
+                            +{formatCompactNumber(
+                              KPI_DATA[timeRange].android.netInstalls
+                            )}
                           </p>
                         </div>
                       </div>
-                      <p className="mt-4 text-[12px] text-[#355146]">
-                        Latest version v2.4.1 adopted by{" "}
-                        <strong>84% of active Android devices</strong>.
+                      <p className="mt-4 text-[12px] text-[#355146] tabular-nums">
+                        Conversion{" "}
+                        <strong>
+                          {KPI_DATA[timeRange].android.conversionRate}%
+                        </strong>{" "}
+                        · D30 retention{" "}
+                        <strong>
+                          {KPI_DATA[timeRange].android.retentionD30}%
+                        </strong>{" "}
+                        · v2.4.1 on <strong>84% of devices</strong>.
                       </p>
                     </article>
 
@@ -1114,54 +1502,75 @@ export function DashboardClient() {
                           4.86 ★
                         </span>
                       </div>
-                      <div className="mt-5 grid grid-cols-3 gap-3">
+                      <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
                         <div className="rounded-xl bg-white/75 p-3">
-                          <p className="text-[10.5px] text-[#5C4914]">
-                            Installs ({timeRange})
+                          <p className="text-[10px] text-[#5C4914]">
+                            Total Installs
                           </p>
-                          <p className="mt-1 text-[20px] font-extrabold text-[#0B4B37] tabular-nums">
+                          <p className="mt-1 text-[18px] font-extrabold text-[#0B4B37] tabular-nums">
                             {formatCompactNumber(
-                              KPI_DATA[timeRange].ios.totalDownloads
+                              KPI_DATA[timeRange].ios.allTimeInstalls
                             )}
                           </p>
                         </div>
                         <div className="rounded-xl bg-white/75 p-3">
-                          <p className="text-[10.5px] text-[#5C4914]">
-                            Conversion
+                          <p className="text-[10px] text-[#5C4914]">
+                            Active Devices
                           </p>
-                          <p className="mt-1 text-[20px] font-extrabold text-[#0B4B37] tabular-nums">
-                            {KPI_DATA[timeRange].ios.conversionRate}%
+                          <p className="mt-1 text-[18px] font-extrabold text-[#0B4B37] tabular-nums">
+                            {formatCompactNumber(
+                              KPI_DATA[timeRange].ios.activeDeviceInstalls
+                            )}
                           </p>
                         </div>
                         <div className="rounded-xl bg-white/75 p-3">
-                          <p className="text-[10.5px] text-[#5C4914]">
-                            D30 Retain
+                          <p className="text-[10px] text-[#5C4914]">
+                            Uninstalls ({timeRange})
                           </p>
-                          <p className="mt-1 text-[20px] font-extrabold text-[#0B4B37] tabular-nums">
-                            {KPI_DATA[timeRange].ios.retentionD30}%
+                          <p className="mt-1 text-[18px] font-extrabold text-[#9E4A32] tabular-nums">
+                            {formatCompactNumber(
+                              KPI_DATA[timeRange].ios.uninstalls
+                            )}
+                          </p>
+                        </div>
+                        <div className="rounded-xl bg-white/75 p-3">
+                          <p className="text-[10px] text-[#5C4914]">
+                            Net ({timeRange})
+                          </p>
+                          <p className="mt-1 text-[18px] font-extrabold text-[#0B4B37] tabular-nums">
+                            +{formatCompactNumber(
+                              KPI_DATA[timeRange].ios.netInstalls
+                            )}
                           </p>
                         </div>
                       </div>
-                      <p className="mt-4 text-[12px] text-[#5C4914]">
-                        Latest version v2.4.1 adopted by{" "}
-                        <strong>89% of active iOS devices</strong>.
+                      <p className="mt-4 text-[12px] text-[#5C4914] tabular-nums">
+                        Conversion{" "}
+                        <strong>
+                          {KPI_DATA[timeRange].ios.conversionRate}%
+                        </strong>{" "}
+                        · D30 retention{" "}
+                        <strong>
+                          {KPI_DATA[timeRange].ios.retentionD30}%
+                        </strong>{" "}
+                        · v2.4.1 on <strong>89% of devices</strong>.
                       </p>
                     </article>
                   </section>
 
-                  {/* Chart + Store Funnel */}
+                  {/* Lifecycle Chart + Store Funnel */}
                   <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
                     <div className="rounded-[22px] border border-[#EAE6DB] bg-white p-6 shadow-[0_6px_22px_rgba(11,75,55,0.05)] lg:col-span-7">
                       <h3 className="text-[16px] font-extrabold text-[#0B4B37]">
-                        Install Velocity ({timeRange})
+                        New Installs vs Uninstalls &amp; Net Growth ({timeRange})
                       </h3>
                       <p className="mb-4 text-[12.5px] text-[#5F6A64]">
-                        Organic store search and direct referral downloads
+                        Daily/period install balance including returning
+                        reinstalls
                       </p>
-                      <DownloadsAreaChart
+                      <InstallsVsUninstallsChart
                         data={chartData}
                         platformFilter={platformFilter}
-                        metricMode="downloads"
                       />
                     </div>
 
@@ -1225,6 +1634,34 @@ export function DashboardClient() {
                     </div>
                   </section>
 
+                  {/* Acquisition Channels + Retention Cohorts */}
+                  <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+                    <div className="rounded-[22px] border border-[#EAE6DB] bg-white p-6 shadow-[0_6px_22px_rgba(11,75,55,0.05)] lg:col-span-5">
+                      <h3 className="text-[16px] font-extrabold text-[#0B4B37]">
+                        Install Acquisition Channels
+                      </h3>
+                      <p className="mb-5 text-[12.5px] text-[#5F6A64]">
+                        Organic search, website CTA, shares &amp; masjid QR
+                        performance
+                      </p>
+                      <AcquisitionChannelsChart
+                        channels={ACQUISITION_CHANNELS}
+                        platformFilter={platformFilter}
+                      />
+                    </div>
+
+                    <div className="rounded-[22px] border border-[#EAE6DB] bg-white p-6 shadow-[0_6px_22px_rgba(11,75,55,0.05)] lg:col-span-7">
+                      <h3 className="text-[16px] font-extrabold text-[#0B4B37]">
+                        Retention Cohort Matrix
+                      </h3>
+                      <p className="mb-4 text-[12.5px] text-[#5F6A64]">
+                        Weekly install cohorts still returning after Day 1, 7,
+                        14, 30 &amp; 60
+                      </p>
+                      <RetentionCohortGrid cohorts={RETENTION_COHORTS} />
+                    </div>
+                  </section>
+
                   {/* Top Countries & Cities Table */}
                   <section className="rounded-[22px] border border-[#EAE6DB] bg-white p-6 shadow-[0_6px_22px_rgba(11,75,55,0.05)]">
                     <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -1233,8 +1670,8 @@ export function DashboardClient() {
                           Top Countries &amp; Cities
                         </h3>
                         <p className="text-[12.5px] text-[#5F6A64]">
-                          Lifetime installs broken down by platform, growth, and
-                          primary language
+                          Lifetime installs, active devices, uninstall rate,
+                          growth, and store rating
                         </p>
                       </div>
                       <span className="rounded-full bg-[#F8F3E8] px-3 py-1 text-[11.5px] font-semibold text-[#0B4B37] tabular-nums">
@@ -1243,7 +1680,7 @@ export function DashboardClient() {
                     </div>
 
                     <div className="overflow-x-auto">
-                      <table className="w-full min-w-[700px] border-collapse text-left text-[13px]">
+                      <table className="w-full min-w-[820px] border-collapse text-left text-[13px]">
                         <thead className="border-b border-[#EAE6DB] bg-[#FDFBF6] text-[11px] uppercase tracking-[0.06em] text-[#5F6A64]">
                           <tr>
                             <th className="rounded-l-xl px-4 py-3 font-bold">
@@ -1251,7 +1688,13 @@ export function DashboardClient() {
                             </th>
                             <th className="px-4 py-3 font-bold">Language</th>
                             <th className="px-4 py-3 text-right font-bold">
-                              Downloads
+                              Total Installs
+                            </th>
+                            <th className="px-4 py-3 text-right font-bold">
+                              Active Devices
+                            </th>
+                            <th className="px-4 py-3 text-right font-bold">
+                              Uninstall Rate
                             </th>
                             <th className="px-4 py-3 text-right font-bold">
                               Share
@@ -1299,6 +1742,12 @@ export function DashboardClient() {
                                 </td>
                                 <td className="px-4 py-3.5 text-right font-bold text-[#0B4B37] tabular-nums">
                                   {val.toLocaleString("en-US")}
+                                </td>
+                                <td className="px-4 py-3.5 text-right font-semibold text-[#45544E] tabular-nums">
+                                  {region.activeDevices.toLocaleString("en-US")}
+                                </td>
+                                <td className="px-4 py-3.5 text-right font-semibold text-[#9E4A32] tabular-nums">
+                                  {region.uninstallRate}
                                 </td>
                                 <td className="px-4 py-3.5 text-right text-[#45544E] tabular-nums">
                                   {region.share}%
@@ -1614,6 +2063,55 @@ export function DashboardClient() {
               {/* ===================== USERS & ENGAGEMENT ===================== */}
               {activeTab === "engagement" && (
                 <>
+                  {/* DAU / WAU / MAU / Stickiness Strip */}
+                  <section className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+                    <div className="rounded-[20px] border border-[#C9D9CB] bg-[#DFE9E0] p-5">
+                      <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#355146]">
+                        Daily Active (DAU)
+                      </p>
+                      <p className="mt-3 text-[30px] font-extrabold leading-none text-[#0B4B37] tabular-nums">
+                        {formatCompactNumber(kpi.dau)}
+                      </p>
+                      <p className="mt-2 text-[12px] font-semibold text-[#355146] tabular-nums">
+                        {kpi.dauDelta} vs prior period
+                      </p>
+                    </div>
+                    <div className="rounded-[20px] border border-[#EAE6DB] bg-white p-5">
+                      <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#5F6A64]">
+                        Weekly Active (WAU)
+                      </p>
+                      <p className="mt-3 text-[30px] font-extrabold leading-none text-[#0B4B37] tabular-nums">
+                        {formatCompactNumber(kpi.wau)}
+                      </p>
+                      <p className="mt-2 text-[12px] text-[#5F6A64] tabular-nums">
+                        {kpi.sessionsPerUser} sessions / user / day
+                      </p>
+                    </div>
+                    <div className="rounded-[20px] border border-[#E5CE7E] bg-[#F3DC8E] p-5">
+                      <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#5C4914]">
+                        Monthly Active (MAU)
+                      </p>
+                      <p className="mt-3 text-[30px] font-extrabold leading-none text-[#0B4B37] tabular-nums">
+                        {formatCompactNumber(kpi.mau)}
+                      </p>
+                      <p className="mt-2 text-[12px] text-[#5C4914] tabular-nums">
+                        D30 retention: {kpi.retentionD30}%
+                      </p>
+                    </div>
+                    <div className="rounded-[20px] border border-[#EAE6DB] bg-white p-5">
+                      <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#5F6A64]">
+                        Stickiness &amp; Session
+                      </p>
+                      <p className="mt-3 text-[30px] font-extrabold leading-none text-[#0B4B37] tabular-nums">
+                        {kpi.stickiness}%
+                      </p>
+                      <p className="mt-2 flex items-center gap-1.5 text-[12px] text-[#5F6A64] tabular-nums">
+                        <Clock className="h-3.5 w-3.5 text-[#0B4B37]" />
+                        Avg session: {kpi.avgSessionMin} min
+                      </p>
+                    </div>
+                  </section>
+
                   {/* Prayer Window Peak + Privacy-First Health */}
                   <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
                     <div className="rounded-[22px] border border-[#EAE6DB] bg-white p-6 shadow-[0_6px_22px_rgba(11,75,55,0.05)] lg:col-span-8">
@@ -1651,20 +2149,28 @@ export function DashboardClient() {
                         </p>
                       </div>
 
-                      <div className="mt-6 grid grid-cols-2 gap-3 border-t border-white/15 pt-4 tabular-nums">
+                      <div className="mt-6 grid grid-cols-3 gap-2 border-t border-white/15 pt-4 tabular-nums">
                         <div>
-                          <p className="text-[10.5px] uppercase tracking-wide text-white/65">
+                          <p className="text-[10px] uppercase tracking-wide text-white/65">
                             Crash-Free
                           </p>
-                          <p className="mt-1 text-[22px] font-extrabold text-[#F3DC8E]">
+                          <p className="mt-1 text-[19px] font-extrabold text-[#F3DC8E]">
                             {kpi.crashFreeRate}%
                           </p>
                         </div>
                         <div>
-                          <p className="text-[10.5px] uppercase tracking-wide text-white/65">
+                          <p className="text-[10px] uppercase tracking-wide text-white/65">
+                            ANR Rate
+                          </p>
+                          <p className="mt-1 text-[19px] font-extrabold text-white">
+                            {kpi.anrRate}
+                          </p>
+                        </div>
+                        <div>
+                          <p className="text-[10px] uppercase tracking-wide text-white/65">
                             Cold Start
                           </p>
-                          <p className="mt-1 text-[22px] font-extrabold text-white">
+                          <p className="mt-1 text-[19px] font-extrabold text-white">
                             0.42s
                           </p>
                         </div>
@@ -1740,37 +2246,137 @@ export function DashboardClient() {
                     </div>
                   </section>
 
-                  {/* Device & OS Breakdown */}
-                  <section className="rounded-[22px] border border-[#EAE6DB] bg-white p-6 shadow-[0_6px_22px_rgba(11,75,55,0.05)]">
-                    <h3 className="text-[16px] font-extrabold text-[#0B4B37]">
-                      Device &amp; OS Health
-                    </h3>
-                    <p className="mb-5 text-[12.5px] text-[#5F6A64]">
-                      Distribution across Android &amp; iOS releases with
-                      crash-free reliability
-                    </p>
-                    <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
-                      {[
-                        { os: "Android 14–15", share: "44%", health: "99.95%" },
-                        { os: "Android 11–13", share: "19%", health: "99.89%" },
-                        { os: "iOS 18", share: "27%", health: "99.97%" },
-                        { os: "iOS 16–17", share: "10%", health: "99.94%" },
-                      ].map((row) => (
-                        <div
-                          key={row.os}
-                          className="rounded-2xl border border-[#EAE6DB] bg-[#FDFBF6] p-4 tabular-nums"
-                        >
-                          <p className="text-[12px] font-bold text-[#0B4B37]">
-                            {row.os}
-                          </p>
-                          <p className="mt-2 text-[26px] font-extrabold text-[#0B4B37]">
-                            {row.share}
-                          </p>
-                          <p className="mt-1 text-[11.5px] text-[#5F6A64]">
-                            Crash-free: {row.health}
-                          </p>
+                  {/* Device, OS, Form Factors & App Size Health */}
+                  <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+                    <div className="rounded-[22px] border border-[#EAE6DB] bg-white p-6 shadow-[0_6px_22px_rgba(11,75,55,0.05)] lg:col-span-7">
+                      <h3 className="text-[16px] font-extrabold text-[#0B4B37]">
+                        Top Device Models
+                      </h3>
+                      <p className="mb-4 text-[12.5px] text-[#5F6A64]">
+                        Active installed devices by hardware family &amp;
+                        crash-free reliability
+                      </p>
+                      <div className="space-y-3">
+                        {DEVICE_MODELS.map((dm) => (
+                          <div
+                            key={dm.model}
+                            className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#EAE6DB] bg-[#FDFBF6] px-4 py-3 text-[12.5px]"
+                          >
+                            <div className="flex items-center gap-3">
+                              <span
+                                className={`inline-flex h-8 w-8 items-center justify-center rounded-xl ${
+                                  dm.platform === "android"
+                                    ? "bg-[#DFE9E0] text-[#0B4B37]"
+                                    : "bg-[#F2E5BA] text-[#5C4914]"
+                                }`}
+                              >
+                                <Smartphone className="h-4 w-4" />
+                              </span>
+                              <div>
+                                <p className="font-bold text-[#0B4B37]">
+                                  {dm.model}
+                                </p>
+                                <p className="text-[11px] text-[#5F6A64]">
+                                  {dm.os}
+                                </p>
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-4 tabular-nums">
+                              <span className="font-bold text-[#0B4B37]">
+                                {formatCompactNumber(dm.devices)}
+                              </span>
+                              <span className="rounded-full bg-[#EAE6DB] px-2 py-0.5 text-[11px] font-bold text-[#0B4B37]">
+                                {dm.share}%
+                              </span>
+                              <span className="hidden text-[11.5px] font-semibold text-[#45544E] sm:inline">
+                                {dm.crashFree}
+                              </span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="space-y-5 lg:col-span-5">
+                      {/* OS Split */}
+                      <div className="rounded-[22px] border border-[#EAE6DB] bg-white p-6 shadow-[0_6px_22px_rgba(11,75,55,0.05)]">
+                        <h3 className="text-[16px] font-extrabold text-[#0B4B37]">
+                          OS Version Health
+                        </h3>
+                        <div className="mt-4 grid grid-cols-2 gap-3">
+                          {[
+                            { os: "Android 14–15", share: "44%", health: "99.95%" },
+                            { os: "Android 11–13", share: "19%", health: "99.89%" },
+                            { os: "iOS 18", share: "27%", health: "99.97%" },
+                            { os: "iOS 16–17", share: "10%", health: "99.94%" },
+                          ].map((row) => (
+                            <div
+                              key={row.os}
+                              className="rounded-2xl border border-[#EAE6DB] bg-[#FDFBF6] p-3.5 tabular-nums"
+                            >
+                              <p className="text-[11.5px] font-bold text-[#0B4B37]">
+                                {row.os}
+                              </p>
+                              <p className="mt-1 text-[22px] font-extrabold text-[#0B4B37]">
+                                {row.share}
+                              </p>
+                              <p className="text-[11px] text-[#5F6A64]">
+                                Crash-free: {row.health}
+                              </p>
+                            </div>
+                          ))}
                         </div>
-                      ))}
+                      </div>
+
+                      {/* Form Factor + Binary Size */}
+                      <div className="rounded-[22px] border border-[#EAE6DB] bg-white p-6 shadow-[0_6px_22px_rgba(11,75,55,0.05)]">
+                        <div className="flex items-center justify-between">
+                          <h3 className="text-[16px] font-extrabold text-[#0B4B37]">
+                            Form Factors &amp; App Size
+                          </h3>
+                          <TabletSmartphone className="h-4.5 w-4.5 text-[#0B4B37]" />
+                        </div>
+                        <div className="mt-4 space-y-3">
+                          {FORM_FACTORS.map((ff) => (
+                            <div key={ff.label}>
+                              <div className="flex items-center justify-between text-[12.5px] tabular-nums">
+                                <span className="font-semibold text-[#0B4B37]">
+                                  {ff.label}
+                                </span>
+                                <span className="text-[#45544E]">
+                                  <strong>{ff.share}%</strong> ·{" "}
+                                  {formatCompactNumber(ff.devices)} ·{" "}
+                                  {ff.avgSessionMin}m avg
+                                </span>
+                              </div>
+                              <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-[#EFECE3]">
+                                <div
+                                  className="h-full rounded-full bg-[#0B4B37]"
+                                  style={{ width: `${ff.share}%` }}
+                                />
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                        <div className="mt-5 grid grid-cols-2 gap-3 border-t border-[#EAE6DB] pt-4 text-[12px] tabular-nums">
+                          <div className="rounded-xl bg-[#DFE9E0]/65 p-3">
+                            <p className="text-[10.5px] font-bold uppercase text-[#355146]">
+                              Android APK/AAB
+                            </p>
+                            <p className="mt-1 text-[18px] font-extrabold text-[#0B4B37]">
+                              28.4 MB
+                            </p>
+                          </div>
+                          <div className="rounded-xl bg-[#F2E5BA]/75 p-3">
+                            <p className="text-[10.5px] font-bold uppercase text-[#5C4914]">
+                              iOS IPA Size
+                            </p>
+                            <p className="mt-1 text-[18px] font-extrabold text-[#0B4B37]">
+                              34.1 MB
+                            </p>
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </section>
                 </>
