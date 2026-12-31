@@ -183,13 +183,13 @@ export function HomeClient() {
   const [openFaq, setOpenFaq] = useState<number>(0);
 
   return (
-    <div className="min-h-screen bg-[#F8F7F2] text-[#0B4B37]">
+    <div className="min-h-screen bg-[#F8F3E8] text-[#0B4B37]">
       <Navbar />
 
       <main id="main-content">
         {/* 1. HERO SECTION */}
         <section className="relative pt-8 pb-10 sm:pt-12 sm:pb-14">
-          <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12">
+          <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
             <div className="relative">
               {/* Headline sits above left side of the green card */}
               <div className="lg:max-w-[64%]">
@@ -334,7 +334,7 @@ export function HomeClient() {
                 float
                 floatDuration={5.6}
                 floatDistance={7}
-                className="relative z-10 mx-auto mt-8 w-[260px] sm:w-[290px] lg:absolute lg:right-8 xl:right-14 lg:top-0 lg:mt-0 lg:w-[300px] xl:w-[350px] 2xl:w-[380px]"
+                className="relative z-10 mx-auto mt-8 w-[260px] sm:w-[290px] lg:absolute lg:right-8 xl:right-10 lg:top-0 lg:mt-0 lg:w-[310px] xl:w-[350px]"
               >
                 <Image
                   src={withBasePath("/images/phone-hero-home.png")}
@@ -351,10 +351,10 @@ export function HomeClient() {
 
         {/* 2. STATS STRIP */}
         <section aria-label="App highlights" className="pt-2 pb-4 sm:pt-4">
-          <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12">
+          <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
             <StaggerContainer
               staggerChildren={0.09}
-              className="grid grid-cols-2 gap-8 py-8 sm:py-10 lg:grid-cols-4"
+              className="grid grid-cols-2 gap-y-8 gap-x-5 py-8 sm:py-10 lg:grid-cols-4 lg:gap-5"
             >
               {STATS.map((stat) => (
                 <StaggerItem key={stat.line1} className="text-left">
@@ -376,8 +376,8 @@ export function HomeClient() {
 
         {/* 3. CORE FEATURES SECTION */}
         <section id="features" className="py-12 sm:py-16">
-          <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12">
-            <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
+          <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 items-end gap-y-8 lg:grid-cols-12 lg:gap-5">
               <FadeInUp className="lg:col-span-7 lg:pb-6">
                 <h2 className="uppercase tracking-tight text-[#0B4B37]">
                   <RevealText
@@ -456,10 +456,10 @@ export function HomeClient() {
 
         {/* 4. STEP-BY-STEP GUIDES SECTION */}
         <section id="guides" className="py-6 sm:py-10">
-          <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12">
+          <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
             <FadeInUp>
               <div className="emerald-surface overflow-hidden rounded-[24px] p-8 text-white sm:p-12 lg:p-14 xl:p-16">
-                <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+                <div className="grid grid-cols-1 items-center gap-y-10 lg:grid-cols-12 lg:gap-5">
                   {/* Tightly Overlapped Wudu & Salah Phones */}
                   <div className="relative mx-auto flex w-full max-w-[460px] items-start justify-center lg:col-span-6 lg:max-w-none">
                     <ParallaxPhone
@@ -601,8 +601,8 @@ export function HomeClient() {
 
         {/* 5. WHOLE DEEN SECTION */}
         <section id="explore" className="py-14 sm:py-20">
-          <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12">
-            <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 items-center gap-y-12 lg:grid-cols-12 lg:gap-5">
               {/* Left Heading + 3×3 Tile Grid */}
               <div className="lg:col-span-6">
                 <FadeInUp>
@@ -697,7 +697,7 @@ export function HomeClient() {
 
         {/* 6. WHY MUSLIMS CHOOSE HIDAYAH PRO + QURAN VERSE BANNER */}
         <section className="py-10 sm:py-14">
-          <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12">
+          <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
             {/* 3-column header matching exact PDF column alignment */}
             <FadeInUp className="grid grid-cols-1 items-end gap-5 md:grid-cols-3">
               <h2 className="uppercase tracking-tight text-[#0B4B37] md:col-span-2">
@@ -815,8 +815,8 @@ export function HomeClient() {
 
         {/* 7. FAQ SECTION */}
         <section id="faq" className="py-14 sm:py-20">
-          <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12">
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 gap-y-8 lg:grid-cols-12 lg:gap-5">
               <FadeInUp className="lg:col-span-4">
                 <h2 className="uppercase tracking-tight text-[#0B4B37]">
                   <RevealText
@@ -890,10 +890,10 @@ export function HomeClient() {
 
         {/* 8. BOTTOM CTA BANNER */}
         <section id="download" className="pb-12 pt-4 sm:pb-16">
-          <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12">
+          <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
             <FadeInUp>
               <div className="emerald-surface overflow-hidden rounded-[24px] px-8 pt-10 pb-0 text-white sm:px-14 sm:pt-14">
-                <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
+                <div className="grid grid-cols-1 items-end gap-y-10 lg:grid-cols-12 lg:gap-5">
                   <FadeInUp delay={0.1} className="lg:col-span-7 lg:pb-14">
                     <h2 className="uppercase tracking-tight text-white">
                       <RevealText

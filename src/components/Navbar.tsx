@@ -67,11 +67,11 @@ export function Navbar() {
       transition={{ duration: 0.5, ease: STANDARD_EASE }}
       className={`sticky top-0 z-40 transition-all duration-300 ${
         scrolled
-          ? "bg-[#F8F7F2]/95 backdrop-blur-md border-b border-[#EAE6DB]"
-          : "bg-[#F8F7F2] border-b border-transparent"
+          ? "bg-[#F8F3E8]/95 backdrop-blur-md border-b border-[#EAE6DB]"
+          : "bg-[#F8F3E8] border-b border-transparent"
       }`}
     >
-      <div className="w-full flex h-[74px] items-center justify-between px-4 sm:px-6 lg:px-10 xl:px-12">
+      <div className="mx-auto w-full max-w-[1440px] flex h-[74px] items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
           aria-label="Hidayah Pro home"
@@ -128,7 +128,7 @@ export function Navbar() {
           >
             <Link
               href="/#download"
-              className="inline-flex items-center justify-center rounded-[8px] bg-[#0B4B37] px-5 py-2.5 text-[12.5px] font-medium text-white transition-colors duration-200 hover:bg-[#083B2B]"
+              className="inline-flex items-center justify-center rounded-full bg-[#0B4B37] px-5 py-2.5 text-[12.5px] font-medium text-white transition-colors duration-200 hover:bg-[#083B2B]"
             >
               Download App
             </Link>
@@ -154,11 +154,11 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.24, ease: STANDARD_EASE }}
-            className="overflow-hidden border-t border-[#EAE6DB] bg-[#F8F7F2] md:hidden"
+            className="overflow-hidden border-t border-[#EAE6DB] bg-[#F8F3E8] md:hidden"
           >
             <nav
               aria-label="Mobile navigation"
-              className="w-full flex flex-col gap-1 px-4 py-4 sm:px-6"
+              className="mx-auto w-full max-w-[1440px] flex flex-col gap-1 px-4 py-4 sm:px-6 lg:px-8"
             >
               {NAV_ITEMS.map((item) => {
                 const isActive = isHome && activeId === item.id;
@@ -183,7 +183,7 @@ export function Navbar() {
               <Link
                 href="/#download"
                 onClick={() => setMobileOpen(false)}
-                className="mt-2 inline-flex items-center justify-center rounded-[8px] bg-[#0B4B37] px-5 py-2.5 text-sm font-medium text-white"
+                className="mt-2 inline-flex items-center justify-center rounded-full bg-[#0B4B37] px-5 py-2.5 text-sm font-medium text-white"
               >
                 Download App
               </Link>

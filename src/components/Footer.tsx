@@ -2,8 +2,8 @@ import Link from "next/link";
 
 export function Footer() {
   return (
-    <footer className="border-t border-[#EAE6DB] bg-[#F8F7F2]">
-      <div className="w-full flex flex-col items-start justify-between gap-3 px-4 py-6 text-[12.5px] text-[#5F6A64] sm:flex-row sm:items-center sm:px-6 lg:px-10 xl:px-12">
+    <footer className="border-t border-[#EAE6DB] bg-[#F8F3E8]">
+      <div className="mx-auto w-full max-w-[1440px] flex flex-col items-start justify-between gap-3 px-4 py-6 text-[12.5px] text-[#5F6A64] sm:flex-row sm:items-center sm:px-6 lg:px-8">
         <p>
           © 2026 Hidayah Pro · Crafted by{" "}
           <strong className="font-semibold text-[#0B4B37] underline underline-offset-2">

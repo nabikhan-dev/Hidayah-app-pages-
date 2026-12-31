@@ -84,7 +84,7 @@ export default function RootLayout({
       lang="en"
       className={`${jakarta.variable} ${cormorant.variable} ${amiri.variable}`}
     >
-      <body className="min-h-screen bg-[#F7F5EE] text-[#0D4A36] antialiased">
+      <body className="min-h-screen bg-[#F8F3E8] text-[#0D4A36] antialiased">
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

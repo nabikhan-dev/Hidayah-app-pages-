@@ -46,10 +46,10 @@ const SUPPORT_FAQS = [
 
 export default function SupportPage() {
   return (
-    <div className="min-h-screen bg-[#F7F5EE] text-[#0D4A36]">
+    <div className="min-h-screen bg-[#F8F3E8] text-[#0D4A36]">
       <Navbar />
 
-      <main className="w-full px-4 py-12 sm:px-6 lg:px-10 xl:px-12 sm:py-16">
+      <main className="mx-auto w-full max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8 sm:py-16">
         <header className="emerald-surface rounded-[28px] p-8 text-white sm:p-12">
           <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E5C56B]">
             Help center
@@ -63,7 +63,7 @@ export default function SupportPage() {
           </p>
         </header>
 
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="mt-12 grid grid-cols-1 gap-y-8 lg:grid-cols-12 lg:gap-5">
           <aside className="lg:col-span-4">
             <div className="sticky top-28 rounded-[24px] border border-[#D4E1D6] bg-[#E2EBE3] p-7">
               <h2 className="text-[20px] font-extrabold text-[#0B4F3A]">

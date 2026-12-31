@@ -6,7 +6,7 @@
   --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
   --font-arabic: var(--font-amiri), "Traditional Arabic", serif;
 
-  --color-cream: #f8f7f2;
+  --color-cream: #f8f3e8;
   --color-emerald-deep: #0b4b37;
   --color-emerald-darker: #083b2b;
   --color-gold: #c8a84e;
@@ -23,7 +23,7 @@ html {
 }
 
 body {
-  background-color: #f8f7f2;
+  background-color: #f8f3e8;
   color: #0b4b37;
   font-family: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
   overflow-x: hidden;

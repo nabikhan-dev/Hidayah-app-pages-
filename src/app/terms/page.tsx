@@ -29,10 +29,10 @@ const TOC = [
 
 export default function TermsPage() {
   return (
-    <div id="top" className="min-h-screen bg-[#F7F5EE] text-[#0D4A36]">
+    <div id="top" className="min-h-screen bg-[#F8F3E8] text-[#0D4A36]">
       <Navbar />
 
-      <main className="w-full px-4 py-12 sm:px-6 lg:px-10 xl:px-12 sm:py-16">
+      <main className="mx-auto w-full max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8 sm:py-16">
         <header className="emerald-surface rounded-[28px] p-8 text-white sm:p-12">
           <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E5C56B]">
             Legal
@@ -49,7 +49,7 @@ export default function TermsPage() {
           </p>
         </header>
 
-        <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <div className="mt-12 grid grid-cols-1 gap-y-10 lg:grid-cols-12 lg:gap-5">
           <aside className="lg:col-span-3">
             <div className="sticky top-28 rounded-2xl border border-[#E5E0D3] bg-white p-5">
               <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#0B4F3A]">
@@ -61,7 +61,7 @@ export default function TermsPage() {
                     <li key={item.id}>
                       <a
                         href={`#${item.id}`}
-                        className="block rounded-lg px-2 py-1 transition-colors hover:bg-[#F7F5EE] hover:text-[#0B4F3A]"
+                        className="block rounded-lg px-2 py-1 transition-colors hover:bg-[#F8F3E8] hover:text-[#0B4F3A]"
                       >
                         {item.label}
                       </a>
